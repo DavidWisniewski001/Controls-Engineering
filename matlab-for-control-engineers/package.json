@@ -1,0 +1,17 @@
+{
+  "name": "matlab-for-control-engineers-lesson",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/book-answers.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.0.0",
+    "@fontsource/stix-two-text": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.40.0"
+  }
+}
