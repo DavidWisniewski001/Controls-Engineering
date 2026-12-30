@@ -1,0 +1,13 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1614);--soft:light-dark(#eef4f0,#172420);--ink:light-dark(#12211d,#e8f0ec);--mut:light-dark(#4d5f59,#9fb2ab);--line:light-dark(#cbd8d2,#2c3d37);--deep:#00463c;--lime:#e6f5c8;--grn:light-dark(#0a6b58,#5fd0b0);--red:light-dark(#c93d25,#ff8a75);--hot:light-dark(#ffd9d1,#5a2a20);--water:light-dark(#0b6f8c,#74c7de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.015em}h3{font-size:18px;line-height:1.25}
+p{margin:0}.in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+code,pre,.outs td,output{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}a{color:var(--grn)}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:1.5px solid var(--grn);border-radius:6px;background:none;color:var(--grn);cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

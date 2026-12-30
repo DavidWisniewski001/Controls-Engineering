@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn to program with MATLAB and Octave</title>
+<meta name="claude:search" content="Interactive programming lesson for beginners in MATLAB and GNU Octave. Five textbook problems are drawn as isometric machines with sliders: an air track, a shelf of cartons, a water model of a circuit, a random point dropper and two spring carts. Each has live code to copy, worked steps and a quiz. A guide says what runs in Octave and what to change.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1614);--soft:light-dark(#eef4f0,#172420);--ink:light-dark(#12211d,#e8f0ec);--mut:light-dark(#4d5f59,#9fb2ab);--line:light-dark(#cbd8d2,#2c3d37);--deep:#00463c;--lime:#e6f5c8;--grn:light-dark(#0a6b58,#5fd0b0);--red:light-dark(#c93d25,#ff8a75);--hot:light-dark(#ffd9d1,#5a2a20);--water:light-dark(#0b6f8c,#74c7de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.015em}h3{font-size:18px;line-height:1.25}
+p{margin:0}.in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+code,pre,.outs td,output{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}a{color:var(--grn)}
+button{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:1.5px solid var(--grn);border-radius:6px;background:none;color:var(--grn);cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.iso{--anatomy-page:light-dark(#f2f2ef,#0b0b0b);--anatomy-card:light-dark(#fbfbfa,#14201c);--anatomy-text:light-dark(#57575a,#a3a3a3);--anatomy-strong:light-dark(#18181a,#e6e6e6);--anatomy-muted:light-dark(#8c8c90,#6e6e6e);--anatomy-paper:light-dark(#fbfbfa,#14201c);--anatomy-face:light-dark(#fff,#22312c);--anatomy-top:light-dark(#fff,#22312c);--anatomy-shade-0:light-dark(#dcdcd9,#101a17);--anatomy-shade-1:light-dark(#e5e5e2,#14201c);--anatomy-shade-2:light-dark(#ededea,#182622);--anatomy-shade-3:light-dark(#f4f4f1,#1c2b26);--anatomy-lit-top:light-dark(#ffffff,#30433c);--anatomy-lit-shade:light-dark(#eeeeeb,#263731);--anatomy-hi:light-dark(#26262a,#d4d4d4);--anatomy-mid:light-dark(#8a8a8f,#6a6a6a);--anatomy-lo:light-dark(#b4b4b8,#4a5f57);--anatomy-faint:light-dark(#d4d4d6,#31433c);--anatomy-lit:light-dark(#000000,#ffffff);--anatomy-halo:light-dark(#8a8a80,#050505);--anatomy-halo-opacity:.34;--anatomy-dot:light-dark(#3a3a3e,#e6e6e6);--anatomy-red:light-dark(#e5484d,#ff6b6b);--anatomy-green:light-dark(#30a46c,#6be0a0);--anatomy-blue:light-dark(#3e63dd,#6b9bff);--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+</style><style>.top{background:var(--deep);color:#fff;padding:clamp(28px,5vw,56px) 0 0}.top .in{display:grid;gap:0 32px;grid-template-columns:1.15fr 1fr;align-items:center}.top .in>div:first-child{display:grid;gap:18px;padding-bottom:28px}.top nav{grid-column:1/-1}#hero{color-scheme:dark;--grn:#e6f5c8;--red:#ff6f59;--anatomy-paper:#00463c;--anatomy-card:#00463c;--anatomy-top:#0b5a4d;--anatomy-face:#0b5a4d;--anatomy-shade-0:#00362e;--anatomy-shade-1:#003d34;--anatomy-shade-2:#00483d;--anatomy-shade-3:#035245;--anatomy-hi:#d5efe2;--anatomy-mid:#8fc0b1;--anatomy-lo:#4d8c7d;--anatomy-faint:#2a6d5f;--anatomy-dot:#e6f5c8;--anatomy-halo:#00201b}#hero .iso-svg{max-height:380px;margin:auto}
+.top h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.02em;max-width:17em;line-height:1.05}.top p{max-width:62ch;color:var(--lime)}
+.top nav{display:flex;overflow-x:auto;margin:10px calc(-1*clamp(16px,3vw,32px)) 0;padding:0 clamp(16px,3vw,32px);background:#003830;box-shadow:0 0 0 100vmax #003830;clip-path:inset(0 -100vmax)}
+.top nav a{flex:none;color:#fff;text-decoration:none;padding:13px 0;margin-right:26px;font-weight:600;font-size:15px}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+section{padding:clamp(44px,6vw,76px) 0;border-bottom:1px solid var(--line)}
+.ref{color:var(--mut);margin-top:8px}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin:24px 0 30px}.lead>p{font-size:18px;max-width:60ch}
+.quiz p{margin-top:8px;max-width:62ch}.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opts button[aria-pressed=true]{background:var(--soft)}.opts .right{background:var(--grn)!important;color:var(--bg)}.opts .wrong{border-color:var(--red);color:var(--red)}
+.bench{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:clamp(18px,2.5vw,36px);align-items:start}
+figure{margin:0}.plate{background:var(--anatomy-card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ptop{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:4px 6px 4px 16px;font-weight:600}.ptop button{border-color:transparent}
+.stage{padding:0 8px}.stage .iso-svg{max-height:470px}.read{padding:4px 16px 14px;font-variant-numeric:tabular-nums;font-weight:600;font-size:17px;min-height:2.5em}
+figcaption{color:var(--mut);font-size:14.5px;margin-top:10px;max-width:80ch}
+.shead button,.chead button{white-space:nowrap;flex:none}.mat tbody tr{height:44px}
+.shead,.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-top:10px}.ctl label{font-size:15px}.ctl label code{color:var(--mut)}.ctl output{font-size:15px;font-weight:600}
+.ctl input{grid-column:1/-1}
+input[type=range]{appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--grn) var(--p),var(--line) 0)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--grn) var(--p),var(--line) 0)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--bg);border:3px solid var(--grn)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--grn)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.sw{display:flex;gap:10px;align-items:center;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--grn)}
+.pick{border:0;padding:0;margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}.pick legend{padding:0 0 6px;font-size:15px}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.pick span{display:grid;place-items:center;width:52px;height:44px;border:1.5px solid var(--grn);border-radius:6px;color:var(--grn);font-weight:600}
+.pick input:checked+span{background:var(--grn);color:var(--bg)}.pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-weight:500}
+.outs{margin-top:18px;font-size:15px}.outs td,.outs thead th+th{text-align:right;white-space:nowrap;padding-left:12px}.outs thead th{color:var(--mut);font-size:14px}.outs tbody tr{border-top:1px solid var(--line)}.outs tbody>*>*{padding-block:8px}
+.outs td:nth-child(2){font-weight:700}.outs td:nth-child(3){color:var(--mut)}.outs td span{font-weight:400;color:var(--mut)}.old{text-decoration:underline wavy var(--red);text-underline-offset:4px}.ar{font-style:normal;font-size:.75em;color:var(--red);margin-right:5px}
+.cause{margin:20px 0 0;padding:14px 18px;background:var(--soft);border-radius:8px;font-size:18px;min-height:58px}.cause b{color:var(--red);font-weight:600}
+.wide{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,48px);margin-top:30px}.wide.one{grid-template-columns:1fr}.wide.mx{grid-template-columns:auto 1fr;align-items:center}
+#shelf-table{font-variant-numeric:tabular-nums;font-size:15.5px}#shelf-table th,#shelf-table td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}#shelf-table thead th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--mut)}#shelf-table .name,#shelf-table thead th:first-child{text-align:left}#shelf-table .sel{background:var(--soft)}#shelf-table tfoot{font-weight:700}
+.out,.trace{background:var(--soft);border-radius:8px;padding:14px 16px;margin:12px 0 0;font-size:14.5px;line-height:1.5;min-height:10.5em}.tin{color:var(--grn)}.tout{color:var(--red)}
+.mat{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;width:max-content;max-width:none;font-variant-numeric:tabular-nums}.mat{}.mat table{width:auto}.mat td{font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right;padding:8px 14px;min-width:64px}.mat thead th{text-align:right;padding:4px 14px;color:var(--mut);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}.mat tbody th{padding-right:16px;white-space:nowrap;font-size:15px}
+.mat tbody td:first-of-type{border-left:2px solid var(--ink)}.mat tbody td:last-child{border-right:2px solid var(--ink)}.mat .z{color:var(--mut);opacity:.65}.mat .hot{background:var(--hot)}.mat .u{font-weight:700;color:var(--grn)}.mat .op{font-size:22px}
+.chart{margin-top:10px}.chart svg{display:block;max-width:100%}.chart text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}.chart .nm{font-weight:600;fill:var(--ink)}.grid{stroke:var(--line);fill:none}.guide{stroke:var(--mut);stroke-dasharray:4 4;fill:none}.chart circle{fill:var(--grn)}.chart circle.on{fill:var(--red)}.eu,.ve{fill:none;stroke-width:1.7;stroke:var(--grn)}.eu{stroke:var(--red)}.cur{stroke:var(--ink);stroke-width:1.5}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,48px);margin-top:36px}
+.code pre{margin:10px 0 0;padding:16px 18px;background:#00332b;color:#e4f2ea;border-radius:8px;font-size:14px;line-height:1.55;tab-size:4}mark{background:#0b6656;color:#fff;border-radius:3px;padding:1px 3px}mark.hot{background:#ff6f59;color:#1a0b07}
+.theory p{margin-top:8px;max-width:64ch}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0 24px}dd{margin:0}dt{white-space:nowrap}.steps{margin:8px 0 0;padding-left:22px;font-variant-numeric:tabular-nums}.steps li{margin-top:7px;overflow-wrap:anywhere}.small{font-size:14.5px;color:var(--mut)}
+.last{align-items:start;padding-top:28px;border-top:1px solid var(--line)}.oct p{margin-top:8px;max-width:64ch}
+/* machine colours */
+.pin>.iso-fill,.pin>.iso-top{fill:#ff6f59!important}.pin>.iso-shade{fill:#e2553f!important}.gain{fill:var(--grn);opacity:.3}.pool{fill:var(--water);opacity:.45}.beads circle{fill:var(--water)}
+.in-dot,.stage .in,.stage .out{fill:none;stroke-width:2.6;stroke-linecap:round;max-width:none;margin:0;padding:0;background:none}.stage path.in{stroke:var(--grn)}.stage path.out{stroke:var(--red)}.stage .fall.in{fill:var(--grn)}.stage .fall.out{fill:var(--red)}.wire .iso-line[data-tone]{stroke-width:var(--w)}
+.stage svg text{letter-spacing:0}.stage [data-l=lanes]{--anatomy-weight:.5px}
+/* octave guide */
+#octave{background:var(--soft)}#octave h2+p{margin-top:12px;font-size:18px;max-width:68ch}#octave h3{margin:36px 0 10px;font-size:22px}
+#octave table{font-size:15.5px}#octave td,#octave tbody th{padding:11px 14px 11px 0;vertical-align:top;border-top:1px solid var(--line)}#octave tbody th{font-weight:600}#octave thead th{color:var(--mut);font-size:14px;padding-bottom:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}ul{padding-left:20px;margin:8px 0 0}li{margin-top:6px}
+.done{background:var(--deep);color:#fff;border:0}.done p{max-width:66ch;margin-top:12px;color:var(--lime)}.done a{color:#fff}
+@media(max-width:900px){.wide.mx,.top .in,.lead,.bench,.wide,.pair,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.stage{padding:0;margin-inline:-14px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-top:1px solid var(--line)}#octave .stack td,#octave .stack tbody th{display:block;border:0;padding:2px 0}#shelf-table th,#shelf-table td{padding:8px 5px;font-size:13px}.mat tbody th{white-space:normal;width:68px;padding-right:6px;font-size:13px;line-height:1.2}.mat td,.mat thead th{padding:7px 5px;min-width:32px;font-size:13px}.mat{gap:4px}.mat .op{font-size:17px}}
+</style></head><body>
+<header class="top"><div class="in"><div><h1>Learn to program with MATLAB and GNU Octave</h1><p>Five problems from Craig S. Lent’s <i>Learning to Program with MATLAB</i>, each drawn as a machine you can run. Change a number and see what the program does with it. Then find out how much of the book works in Octave.</p></div><div id="hero" class="iso stage"></div>
+<nav aria-label="Lessons"><a href="#track">1 Assignment</a><a href="#shelf">2 Arrays</a><a href="#water">3 Matrices</a><a href="#tray">4 Loops and tests</a><a href="#spring">5 Time steps</a><a href="#octave">In Octave</a></nav></div></header>
+<main><div id="lessons"></div>
+<section id="octave" aria-labelledby="octave-h"><div class="in">
+<h2 id="octave-h">What you can do with this book in GNU Octave</h2>
+<p>Nearly all of it. Octave is free, reads the same .m files, and every feature tested from Chapters 1 to 8 and 14 ran. The one real gap is GUIDE, the drag-and-drop window builder in Chapters 9 to 12. You write those windows as code instead, and that works in both programs.</p>
+<h3>Chapter by chapter</h3>
+<table class="stack"><thead><tr><th>Book</th><th>In Octave</th><th>What to do differently</th></tr></thead><tbody>
+<tr><th scope="row">1 to 2, variables, strings, vectors</th><td>Works</td><td>Octave has its own editor, variable list and debugger window. <code>rng('shuffle')</code> works. The older <code>RandStream</code> line does not.</td></tr>
+<tr><th scope="row">3, plotting</th><td>Works</td><td><code>plot</code>, <code>bar</code>, <code>hist</code>, <code>subplot</code> and <code>hold</code> as printed.</td></tr>
+<tr><th scope="row">4, matrices</th><td>Works</td><td>Backslash, <code>inv</code>, <code>det</code>, <code>eig</code>, <code>magic</code>.</td></tr>
+<tr><th scope="row">5, loops and tests</th><td>Works</td><td>Long loops run slowly. Use array operations where you can.</td></tr>
+<tr><th scope="row">6, animation</th><td>Works</td><td><code>drawnow</code> is there. Plot every tenth or twentieth step to keep it moving.</td></tr>
+<tr><th scope="row">7 to 8, functions, cells, structures</th><td>Works</td><td>In a script, define a function above the line that first calls it. MATLAB lets you put it at the end.</td></tr>
+<tr><th scope="row">9 to 11, GUIDE</th><td>Not as printed</td><td>No GUIDE. Build the window in code with <code>uicontrol</code>, as below.</td></tr>
+<tr><th scope="row">12, dialogs, files, mouse</th><td>Mostly works</td><td><code>waitbar</code>, <code>uimenu</code>, <code>textscan</code>, saving .mat files and mouse callbacks were accepted. The GUIDE menu editor is missing.</td></tr>
+<tr><th scope="row">13, more graphics</th><td>Mostly works</td><td><code>surf</code>, <code>quiver</code>, <code>plotyy</code> and <code>hgtransform</code> work. <code>makehgtform</code> is missing, so type the 4×4 matrix from Section 13.6 yourself.</td></tr>
+<tr><th scope="row">14, more mathematics</th><td>Works</td><td><code>gradient</code>, <code>trapz</code>, <code>quadl</code>, <code>fzero</code>, <code>fminsearch</code>, <code>ode45</code> and <code>eig</code> all gave correct answers.</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:12px">Checked by running the features named here in Octave 8.4, not every listing in the book. The current release is <a href="https://octave.org/news/release/2026/06/01/octave-11.3.0-released.html">11.3.0, June 2026</a>, so a few of the gaps may have closed.</p>
+<h3>A window with a slider, without GUIDE</h3>
+<div class="pair" style="margin-top:0"><div class="code"><div class="chead"><p>springTool.m</p><button type="button" data-copy="gui">Copy code</button></div><pre tabindex="0"><code id="gui">function springTool()
+% springTool.m
+% A small GUI tool: slide the time step and watch the Euler method drift.
+% Does the job of the GUIDE tools in Chapters 9 and 10 with plain code,
+% so it runs in GNU Octave (which has no GUIDE) and in MATLAB.
+
+k = 25;  m = 0.1;  x0 = 0.1;  Tf = 5;   % as in springCompare.m
+
+hFig = figure('Name', 'springTool', 'NumberTitle', 'off');
+hAx  = axes('Parent', hFig, 'Units', 'normalized', ...
+            'Position', [0.12 0.32 0.82 0.6]);
+hTxt = uicontrol('Parent', hFig, 'Style', 'text', ...
+                 'Units', 'normalized', ...
+                 'Position', [0.12 0.13 0.82 0.07]);
+hSld = uicontrol('Parent', hFig, 'Style', 'slider', ...
+                 'Units', 'normalized', ...
+                 'Position', [0.12 0.04 0.82 0.07], ...
+                 'Min', 0.001, 'Max', 0.02, 'Value', 0.005, ...
+                 'Tag', 'dtSlider', 'Callback', @(src,evt) refresh());
+refresh();
+
+    function refresh()
+        dt = get(hSld, 'Value');
+        N  = round(Tf/dt) + 1;
+        t  = (0:N-1)*dt;
+        x  = zeros(1,N);  v = zeros(1,N);  x(1) = x0;
+        for it = 1:N-1
+            v(it+1) = v(it) - k*x(it)/m*dt;
+            x(it+1) = x(it) + 0.5*(v(it+1)+v(it))*dt;
+        end
+        plot(hAx, t, x);
+        axis(hAx, [0 Tf -0.5 0.5]);
+        xlabel(hAx, 't (s)');  ylabel(hAx, 'x (m)');
+        set(hTxt, 'String', ...
+            sprintf('time step %.4f s, largest swing %.3f m', dt, max(abs(x))));
+    end
+end</code></pre></div>
+<div><p>This does the job of a Chapter 9 tool: a plot, a slider and a line of text. Moving the slider calls <code>refresh</code>, which runs Problem 5 again with the new time step. It was opened in Octave and the slider callback was run.</p>
+<p style="margin-top:14px">It is also the safer habit in MATLAB. <a href="https://blogs.mathworks.com/graphics-and-apps/?p=3281">MathWorks took GUIDE out in R2025a</a>, so on a current copy the steps in Chapters 9 to 11 can no longer be followed. Windows already built with GUIDE still run there. Do not count on opening their .fig files in Octave.</p></div></div>
+<div class="cols"><div><h3>Beyond the book</h3><p>Add-on packages cover much of what MATLAB sells as toolboxes. Install one with <code>pkg install -forge control</code>, then <code>pkg load control</code> in each session.</p><ul>
+<li><code>control</code>: transfer functions, Bode plots, stability margins</li><li><code>signal</code>: filters and spectra</li><li><code>optim</code> and <code>statistics</code>: curve fitting and tests</li><li><code>io</code>: read and write Excel files</li><li><code>symbolic</code>: algebra, by way of Python’s SymPy</li><li><code>image</code>: image processing</li></ul></div>
+<div><h3>Files that run in both</h3><ul><li>Comment with <code>%</code>, not <code>#</code>.</li><li>Close blocks with <code>end</code>, not <code>endif</code> or <code>endfor</code>.</li><li>Write <code>~=</code> and <code>x = x + 1</code>, not <code>!=</code> and <code>x += 1</code>.</li><li>Use <code>fprintf</code>, not <code>printf</code>, and single quotes for text.</li><li>Avoid MATLAB’s <code>table</code>, <code>string</code>, <code>datetime</code>, <code>histogram</code>, <code>yyaxis</code> and <code>animatedline</code>. Octave 8.4 has none of them.</li></ul></div></div>
+</div></section>
+
+<section class="done"><div class="in"><h2>Where this leaves you</h2><p>You can store values, work on whole lists, solve a set of equations, repeat and test, and step a system through time. Chapter 7 comes next in the book: it puts code like this inside functions of your own, so that each piece can be tested alone.</p><p>This lesson covers one idea each from Chapters 1, 2, 4, 5 and 6. The problems are retold in new words with the book’s numbers. Work from the book itself for the full text and the other exercises.</p></div></section></main>
+<script>{
+// Drawing kit: Anatomy, MIT licence, copyright (c) 2026 Ryan, https://github.com/wheresryan22/anatomy
+const k=(()=>{const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `\x3cscript type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return {AZIMUTH,ELEVATION,SHADES,cameraOf,iso,towardViewer,depthOf,pathOf,joinPaths,roundedPlan,extrude,ringOf,slabOf,circleRing,cylinder,insetPlan,onTop,planOutline,lineOnTop,segment,rise,ring,pointsAt,dotGrid,corners,boxCorners,knurl,sideArc,ringSeam,sideSeam,sideRing,coil,topTicks,sideTicks,radialTicks,haloOf,axisVector,translateAlong,holdStill,topMatrix,sideMatrix,screenRise,fitProjection,solidSvg,lineSvg,dotsSvg,fadedSvg,fadeLineSvg,wireSvg,faceTextSvg,groupSvg,figureSvg,plateHtml,pageHtml,ISO_CSS};})();
+const G=(()=>{const {cameraOf,iso,pathOf}=k;
+
+const TAU = Math.PI * 2;
+const LIGHT_UP = 1.2;
+const BANDS = [0, 0.2, 0.42, 0.62];
+
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const add3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+const unit3 = (a) => {
+  const length = len3(a) || 1;
+  return [a[0] / length, a[1] / length, a[2] / length];
+};
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+function viewOf(P) {
+  const { sinA, cosA, sinE, cosE } = cameraOf(P);
+  return [cosA * cosE, sinA * cosE, sinE];
+}
+
+function lightOf(P) {
+  const { sinA, cosA } = cameraOf(P);
+  return unit3([-sinA, cosA, LIGHT_UP]);
+}
+
+const scaleOf = (P) => cameraOf(P).k;
+
+function bandOf(score) {
+  let tone = 0;
+  while (tone < BANDS.length && score >= BANDS[tone]) tone++;
+  return tone;
+}
+
+const toneOf = (normal, P) => bandOf(dot3(unit3(normal), lightOf(P)));
+
+function frameAlong(o, a) {
+  const axis = unit3(a);
+  const helper = Math.abs(axis[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+  const u = unit3(cross3(helper, axis));
+  const v = cross3(axis, u);
+  return { o, a: axis, u, v };
+}
+
+const frameOf = (o, a, u, v) => ({ o, a, u, v });
+
+function pointOf(F, s, r, angle) {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [
+    F.o[0] + F.a[0] * s + r * (c * F.u[0] + n * F.v[0]),
+    F.o[1] + F.a[1] * s + r * (c * F.u[1] + n * F.v[1]),
+    F.o[2] + F.a[2] * s + r * (c * F.u[2] + n * F.v[2]),
+  ];
+}
+
+const radialOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [c * F.u[0] + n * F.v[0], c * F.u[1] + n * F.v[1], c * F.u[2] + n * F.v[2]];
+};
+
+const tangentOf = (F, angle) => {
+  const c = Math.cos(angle);
+  const n = Math.sin(angle);
+  return [-n * F.u[0] + c * F.v[0], -n * F.u[1] + c * F.v[1], -n * F.u[2] + c * F.v[2]];
+};
+
+const angleToward = (F, direction) => Math.atan2(dot3(direction, F.v), dot3(direction, F.u));
+
+function hullTagged(points) {
+  const sorted = [...points].sort((a, b) => a.p[0] - b.p[0] || a.p[1] - b.p[1]);
+  if (sorted.length < 3) return sorted;
+  const cross = (o, a, b) => (a.p[0] - o.p[0]) * (b.p[1] - o.p[1]) - (a.p[1] - o.p[1]) * (b.p[0] - o.p[0]);
+  const lower = [];
+  for (const point of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 1e-9) lower.pop();
+    lower.push(point);
+  }
+  const upper = [];
+  for (let index = sorted.length - 1; index >= 0; index--) {
+    const point = sorted[index];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 1e-9) upper.pop();
+    upper.push(point);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+const hullOf = (points) => hullTagged(points.map((p) => ({ p }))).map(({ p }) => p);
+
+function runsOf(flags) {
+  const count = flags.length;
+  const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+  if (start < 0) return flags[0] ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+  const runs = [];
+  let run = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    if (flags[index]) {
+      if (!run) run = [index];
+      run.push((index + 1) % count);
+    } else if (run) {
+      runs.push(run);
+      run = null;
+    }
+  }
+  if (run) runs.push(run);
+  return runs;
+}
+
+function groupsOf(keys) {
+  const count = keys.length;
+  const out = [];
+  const start = keys.findIndex((key, index) => key !== keys[(index + count - 1) % count]);
+  if (start < 0) {
+    if (keys[0] !== null) out.push({ key: keys[0], run: Array.from({ length: count + 1 }, (_, index) => index % count) });
+    return out;
+  }
+  let current = null;
+  for (let step = 0; step < count; step++) {
+    const index = (start + step) % count;
+    const key = keys[index];
+    if (current && current.key === key) {
+      current.run.push((index + 1) % count);
+      continue;
+    }
+    if (current && current.key !== null) out.push(current);
+    current = { key, run: [index, (index + 1) % count] };
+  }
+  if (current && current.key !== null) out.push(current);
+  return out;
+}
+
+const stepsFor = (radius, least = 16, most = 112, scale = 0) => Math.max(least, Math.min(most, scale ? Math.ceil((TAU * radius * scale) / 3) : Math.round((radius * 1.3) / 4) * 4));
+
+function chains(edges) {
+  const out = [];
+  let current = null;
+  for (const [a, b, keep] of edges) {
+    if (!keep) {
+      if (current) out.push(current);
+      current = null;
+      continue;
+    }
+    if (!current) current = [a];
+    current.push(b);
+  }
+  if (current) out.push(current);
+  if (out.length > 1 && edges[0][2] && edges[edges.length - 1][2]) {
+    const last = out.pop();
+    out[0] = [...last, ...out[0].slice(1)];
+  }
+  return out;
+}
+
+function labelledArcs(nr, na, view, light, gr = nr, ga = na) {
+  const cuts = [];
+  if (Math.abs(gr) > 1e-9) {
+    const visibleCut = -(ga * view.a) / (gr * view.flat);
+    if (visibleCut > -1 && visibleCut < 1) {
+      const d = Math.acos(visibleCut);
+      cuts.push(view.phi - d, view.phi + d);
+    }
+  }
+  if (Math.abs(nr) > 1e-9) {
+    for (const threshold of BANDS) {
+      const c = (threshold - na * light.a) / (nr * light.flat);
+      if (c > -1 && c < 1) {
+        const d = Math.acos(c);
+        cuts.push(light.phi - d, light.phi + d);
+      }
+    }
+  }
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const sorted = [...new Set(cuts.map((angle) => Math.round(wrap(angle) * 1e9) / 1e9))].sort((a, b) => a - b);
+  const label = (angle) => {
+    const facing = gr * view.flat * Math.cos(angle - view.phi) + ga * view.a;
+    if (facing <= 1e-9) return -1;
+    return bandOf(nr * light.flat * Math.cos(angle - light.phi) + na * light.a);
+  };
+  if (!sorted.length) {
+    const tone = label(0);
+    return tone < 0 ? [] : [{ tone, from: 0, to: TAU, full: true }];
+  }
+  const arcs = sorted.map((from, index) => {
+    const to = index + 1 < sorted.length ? sorted[index + 1] : sorted[0] + TAU;
+    return { tone: label((from + to) / 2), from, to };
+  });
+  const merged = [];
+  for (const arc of arcs) {
+    const last = merged[merged.length - 1];
+    if (last && last.tone === arc.tone && Math.abs(last.to - arc.from) < 1e-9) last.to = arc.to;
+    else merged.push({ ...arc });
+  }
+  if (merged.length > 1 && merged[0].tone === merged[merged.length - 1].tone && Math.abs(merged[merged.length - 1].to - TAU - merged[0].from) < 1e-9) {
+    const last = merged.pop();
+    merged[0].from = last.from - TAU;
+  }
+  return merged.filter((arc) => arc.tone >= 0);
+}
+
+function hermiteSlopes(run) {
+  const n = run.length - 1;
+  const h = Array.from({ length: n }, (_, j) => run[j + 1][0] - run[j][0]);
+  const delta = h.map((value, j) => (run[j + 1][1] - run[j][1]) / value);
+  const d = new Array(n + 1).fill(0);
+  const end = (h0, h1, d0, d1) => {
+    let value = ((2 * h0 + h1) * d0 - h0 * d1) / (h0 + h1);
+    if (Math.sign(value) !== Math.sign(d0)) value = 0;
+    else if (Math.sign(d0) !== Math.sign(d1) && Math.abs(value) > Math.abs(3 * d0)) value = 3 * d0;
+    return value;
+  };
+  if (n === 1) d[0] = d[1] = delta[0];
+  else {
+    d[0] = end(h[0], h[1], delta[0], delta[1]);
+    d[n] = end(h[n - 1], h[n - 2], delta[n - 1], delta[n - 2]);
+  }
+  for (let k = 1; k < n; k++) {
+    if (delta[k - 1] * delta[k] <= 0) continue;
+    const w1 = 2 * h[k] + h[k - 1];
+    const w2 = h[k] + 2 * h[k - 1];
+    d[k] = (w1 + w2) / (w1 / delta[k - 1] + w2 / delta[k]);
+  }
+  return d;
+}
+
+function curveRuns(meridian) {
+  const m = meridian.length;
+  const segments = new Array(m - 1).fill(null);
+  let start = 0;
+  while (start < m - 1) {
+    let end = start + 1;
+    while (end < m - 1 && meridian[end][2] && Math.abs(meridian[end + 1][0] - meridian[end][0]) > 1e-9 && Math.abs(meridian[end][0] - meridian[end - 1][0]) > 1e-9) end++;
+    const run = meridian.slice(start, end + 1);
+    const n = run.length - 1;
+    if (n >= 2 && run.every((point, j) => j === 0 || Math.abs(point[0] - run[j - 1][0]) > 1e-9)) {
+      const d = hermiteSlopes(run);
+      for (let j = 0; j < n; j++) {
+        const [s0, r0] = run[j];
+        const [s1, r1] = run[j + 1];
+        const hj = s1 - s0;
+        const d0 = d[j];
+        const d1 = d[j + 1];
+        const radius = (s) => {
+          const t = (s - s0) / hj;
+          return (2 * t ** 3 - 3 * t ** 2 + 1) * r0 + (t ** 3 - 2 * t ** 2 + t) * hj * d0 + (-2 * t ** 3 + 3 * t ** 2) * r1 + (t ** 3 - t ** 2) * hj * d1;
+        };
+        const slope = (s) => {
+          const t = (s - s0) / hj;
+          return ((6 * t ** 2 - 6 * t) * r0 + (6 * t - 6 * t ** 2) * r1) / hj + (3 * t ** 2 - 4 * t + 1) * d0 + (3 * t ** 2 - 2 * t) * d1;
+        };
+        segments[start + j] = { radius, slope };
+      }
+    }
+    start = end;
+  }
+  return segments;
+}
+
+function curved(meridian, P, segments, { error = 0.2, depth = 6 } = {}) {
+  const k = scaleOf(P);
+  const out = [meridian[0]];
+  for (let i = 0; i < meridian.length - 1; i++) {
+    const curve = segments[i];
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    if (curve) {
+      const split = (a, b, level) => {
+        const mid = (a + b) / 2;
+        const chord = (curve.radius(a) + curve.radius(b)) / 2;
+        if (level < depth && Math.abs(curve.radius(mid) - chord) * k > error) {
+          split(a, mid, level + 1);
+          out.push([mid, curve.radius(mid), 1]);
+          split(mid, b, level + 1);
+        }
+      };
+      split(s0, s1, 0);
+    }
+    out.push(meridian[i + 1]);
+  }
+  return out;
+}
+
+function smoothRows(meridian, F, P, { rows = 6, slope = null, radius = null, steps = 48, error = 0.35, depth: deepest = 8, fineness = 0.1 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const view = { a: dot3(F.a, V), flat: Math.hypot(dot3(F.u, V), dot3(F.v, V)), phi: Math.atan2(dot3(F.v, V), dot3(F.u, V)) };
+  const light = { a: dot3(F.a, L), flat: Math.hypot(dot3(F.u, L), dot3(F.v, L)), phi: Math.atan2(dot3(F.v, L), dot3(F.u, L)) };
+  const m = meridian.length;
+  const faces = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr) || 1;
+    faces.push([ds / length, -dr / length]);
+  }
+  const splines = slope ? null : curveRuns(meridian);
+  const vertexNormal = (k, own) => {
+    if (k <= 0 || k >= m - 1 || !meridian[k][2]) return own;
+    const a = faces[k - 1];
+    const b = faces[k];
+    const x = a[0] + b[0];
+    const y = a[1] + b[1];
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const normalAt = (i, u) => {
+    const [s0] = meridian[i];
+    const [s1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    const sign = Math.sign(s1 - s0) || 1;
+    const g = slope ? slope(s) : splines[i] ? splines[i].slope(s) : null;
+    if (g !== null) {
+      const length = Math.hypot(1, g);
+      return [sign / length, (-sign * g) / length];
+    }
+    const a = vertexNormal(i, faces[i]);
+    const b = vertexNormal(i + 1, faces[i]);
+    const x = a[0] + (b[0] - a[0]) * u;
+    const y = a[1] + (b[1] - a[1]) * u;
+    const length = Math.hypot(x, y) || 1;
+    return [x / length, y / length];
+  };
+  const pointAt = (i, u, angle) => {
+    const [s0, r0] = meridian[i];
+    const [s1, r1] = meridian[i + 1];
+    const s = s0 + (s1 - s0) * u;
+    return iso(pointOf(F, s, radius ? radius(s) : splines && splines[i] ? splines[i].radius(s) : r0 + (r1 - r0) * u, angle), P);
+  };
+  const buckets = [[], [], [], [], []];
+  const fine = TAU / Math.max(24, Math.min(192, steps * 1.5));
+  const arcPoints = (i, u, from, to) => {
+    const count = Math.max(1, Math.ceil((to - from) / fine));
+    return Array.from({ length: count + 1 }, (_, index) => pointAt(i, u, from + ((to - from) * index) / count));
+  };
+  const centreOf = (arc, reference) => {
+    let mid = (arc.from + arc.to) / 2 - reference;
+    mid = ((mid % TAU) + TAU) % TAU;
+    return mid;
+  };
+  const levelOf = (i, u) => {
+    const [nr, na] = normalAt(i, u);
+    const groups = new Map();
+    for (const arc of labelledArcs(nr, na, view, light, faces[i][0], faces[i][1])) {
+      if (!groups.has(arc.tone)) groups.set(arc.tone, []);
+      groups.get(arc.tone).push(arc);
+    }
+    for (const list of groups.values()) list.sort((x, y) => centreOf(x, light.phi) - centreOf(y, light.phi));
+    return { i, u, groups };
+  };
+  const same = (x, y) => {
+    if (x.groups.size !== y.groups.size) return false;
+    for (const [tone, list] of x.groups) if ((y.groups.get(tone) ?? []).length !== list.length) return false;
+    return true;
+  };
+  const align = (reference, arc) => {
+    const out = { ...arc };
+    const centre = (reference.from + reference.to) / 2;
+    while ((out.from + out.to) / 2 - centre > Math.PI) {
+      out.from -= TAU;
+      out.to -= TAU;
+    }
+    while (centre - (out.from + out.to) / 2 > Math.PI) {
+      out.from += TAU;
+      out.to += TAU;
+    }
+    return out;
+  };
+  const strayOf = (i, a, mid, b) => {
+    let worst = 0;
+    for (const [tone, list] of mid.groups) {
+      list.forEach((arc, index) => {
+        const lo = align(arc, a.groups.get(tone)[index]);
+        const hi = align(arc, b.groups.get(tone)[index]);
+        for (const key of ["from", "to"]) {
+          const p = pointAt(i, mid.u, arc[key]);
+          const p0 = pointAt(i, a.u, lo[key]);
+          const p1 = pointAt(i, b.u, hi[key]);
+          worst = Math.max(worst, Math.hypot(p[0] - (p0[0] + p1[0]) / 2, p[1] - (p0[1] + p1[1]) / 2));
+        }
+      });
+    }
+    return worst;
+  };
+  const sheet = (tone, levels) => {
+    levels[0].groups.get(tone).forEach((arc, index) => {
+      const chain = [arc];
+      for (let k = 1; k < levels.length; k++) chain.push(align(chain[k - 1], levels[k].groups.get(tone)[index]));
+      const last = levels.length - 1;
+      const points = [...arcPoints(levels[0].i, levels[0].u, chain[0].from, chain[0].to)];
+      for (let k = 1; k < last; k++) points.push(pointAt(levels[k].i, levels[k].u, chain[k].to));
+      points.push(...arcPoints(levels[last].i, levels[last].u, chain[last].from, chain[last].to).reverse());
+      for (let k = last - 1; k >= 1; k--) points.push(pointAt(levels[k].i, levels[k].u, chain[k].from));
+      buckets[tone].push(pathOf(oriented(points), true));
+    });
+  };
+  const overlap = (x, y) => Math.min(x.to, y.to) - Math.max(x.from, y.from);
+  const strip = (tone, a, b) => {
+    const below = a.groups.get(tone) ?? [];
+    const above = (b.groups.get(tone) ?? []).map((arc) => ({ arc, used: false }));
+    const quad = (lo, hi) => {
+      const points = [...arcPoints(a.i, a.u, lo.from, lo.to), ...arcPoints(b.i, b.u, hi.from, hi.to).reverse()];
+      buckets[tone].push(pathOf(oriented(points), true));
+    };
+    for (const arc of below) {
+      let best = null;
+      let score = -Infinity;
+      for (const entry of above) {
+        if (entry.used) continue;
+        const aligned = align(arc, entry.arc);
+        const value = overlap(arc, aligned);
+        if (value > score) (score = value), (best = entry);
+      }
+      if (best && score > -0.05) {
+        best.used = true;
+        quad(arc, align(arc, best.arc));
+      } else {
+        const centre = (arc.from + arc.to) / 2;
+        quad(arc, { from: centre, to: centre });
+      }
+    }
+    for (const entry of above) {
+      if (entry.used) continue;
+      const centre = (entry.arc.from + entry.arc.to) / 2;
+      quad({ from: centre, to: centre }, entry.arc);
+    }
+  };
+  const k = scaleOf(P);
+  let run = [];
+  const flush = () => {
+    const tones = [...new Set(run.flatMap((level) => [...level.groups.keys()]))].sort((x, y) => x - y);
+    for (const tone of tones) {
+      const countOf = (level) => (level.groups.get(tone) ?? []).length;
+      let start = 0;
+      for (let at = 1; at <= run.length; at++) {
+        if (at < run.length && countOf(run[at - 1]) === countOf(run[at])) continue;
+        if (at - 1 > start && countOf(run[start])) sheet(tone, run.slice(start, at));
+        if (at < run.length) strip(tone, run[at - 1], run[at]);
+        start = at;
+      }
+    }
+    run = [];
+  };
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    if (Math.abs(ds) < 1e-9) {
+      flush();
+      continue;
+    }
+    const count = Math.max(1, rows);
+    const reach = (Math.hypot(ds, meridian[i + 1][1] - meridian[i][1]) * k) / count;
+    const limit = Math.max(1, Math.min(deepest, Math.ceil(Math.log2(Math.max(2, reach / fineness)))));
+    const coarse = Array.from({ length: count + 1 }, (_, index) => levelOf(i, index / count));
+    run.push(coarse[0]);
+    const refine = (a, b, depth) => {
+      const mid = levelOf(i, (a.u + b.u) / 2);
+      const split = depth < limit && (!same(a, b) || !same(a, mid) || (depth < 6 && strayOf(i, a, mid, b) > error));
+      if (!split) {
+        run.push(b);
+        return;
+      }
+      refine(a, mid, depth + 1);
+      refine(mid, b, depth + 1);
+    };
+    for (let index = 1; index <= count; index++) refine(coarse[index - 1], coarse[index], 0);
+  }
+  flush();
+  return buckets;
+}
+
+function sideOf(meridian) {
+  const m = meridian.length;
+  let first = 0;
+  let last = m - 1;
+  if (meridian[0][1] <= 1e-9) first = 1;
+  if (meridian[m - 1][1] <= 1e-9) last = m - 2;
+  const side = meridian.slice(first, last + 1);
+  for (let index = 1; index < side.length; index++) if (side[index][0] - side[index - 1][0] <= 1e-9) return null;
+  return side.length >= 3 ? side : null;
+}
+
+function surfaceOf(side, F, P, rims, { samples = 96, slope = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const facing = Math.atan2(dot3(F.v, V), dot3(F.u, V));
+  const [left, right] = silhouettePoints(side, F, P, { samples, slope });
+  if (left.length <= samples || right.length <= samples) return null;
+  const s0 = side[0][0];
+  const s1 = side[side.length - 1][0];
+  const angleOf = (point) => angleToward(F, sub3(point, add3(F.o, mul3(F.a, dot3(sub3(point, F.o), F.a)))));
+  const wrap = (angle) => ((angle % TAU) + TAU) % TAU;
+  const arc = (s, r, from, to, through) => {
+    let sweep = wrap(to - from);
+    if (wrap(through - from) > sweep) sweep -= TAU;
+    const count = Math.max(4, Math.ceil(Math.abs(sweep) / (TAU / 96)), Math.ceil((Math.abs(sweep) * r * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, index) => iso(pointOf(F, s, r, from + (sweep * index) / count), P));
+  };
+  const r0 = side[0][1];
+  const r1 = side[side.length - 1][1];
+  const bottom = -aV > 0 ? facing + Math.PI : facing;
+  const top = aV > 0 ? facing + Math.PI : facing;
+  const L = left.map((point) => iso(point, P));
+  const R = right.map((point) => iso(point, P));
+  const topArc = arc(s1, r1, angleOf(left[left.length - 1]), angleOf(right[right.length - 1]), top);
+  const bottomArc = arc(s0, r0, angleOf(right[0]), angleOf(left[0]), bottom);
+  const keepFirst = rims === "all" || rims === "first" || rims === "ends";
+  const keepLast = rims === "all" || rims === "last" || rims === "ends";
+  const fill = pathOf([...L, ...topArc, ...[...R].reverse(), ...bottomArc], true);
+  const outline = [pathOf(L), pathOf(R), keepLast ? pathOf(topArc) : "", keepFirst ? pathOf(bottomArc) : ""].join("");
+  const hull = hullOf([...arc(s0, r0, 0, TAU - 1e-6, Math.PI), ...arc(s1, r1, 0, TAU - 1e-6, Math.PI), ...L, ...R]);
+  let gap = 0;
+  for (const p of [...L, ...R]) {
+    let best = Infinity;
+    for (let index = 0; index < hull.length; index++) {
+      const a = hull[index];
+      const b = hull[(index + 1) % hull.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t));
+    }
+    gap = Math.max(gap, best);
+  }
+  return { fill, outline, gap };
+}
+
+const softOf = (meridian) => meridian.some((point) => Boolean(point[2]));
+
+function lathe(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, bevel = 0, rims = "all", smooth: asked = "auto", waist = 0.5 } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const aL = dot3(F.a, L);
+  const uL = dot3(F.u, L);
+  const vL = dot3(F.v, L);
+  const n = steps;
+  const m = meridian.length;
+  const rings = meridian.map(([s, r]) => Array.from({ length: n }, (_, j) => iso(pointOf(F, s, r, (j / n) * TAU), P)));
+  const midC = [];
+  const midS = [];
+  for (let j = 0; j < n; j++) {
+    const t = ((j + 0.5) / n) * TAU;
+    midC.push(Math.cos(t));
+    midS.push(Math.sin(t));
+  }
+  const seen = [];
+  const tones = [];
+  for (let i = 0; i < m - 1; i++) {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    const length = Math.hypot(ds, dr);
+    const row = [];
+    const toneRow = [];
+    for (let j = 0; j < n; j++) {
+      if (length < 1e-9) {
+        row.push(false);
+        toneRow.push(0);
+        continue;
+      }
+      const facing = ds * (midC[j] * uV + midS[j] * vV) - dr * aV;
+      const lit = (ds * (midC[j] * uL + midS[j] * vL) - dr * aL) / length;
+      row.push(facing > 1e-6 * length);
+      toneRow.push(bandOf(lit));
+    }
+    seen.push(row);
+    tones.push(toneRow);
+  }
+  const buckets = [[], [], [], [], []];
+  const all = [];
+  const smoothed = smooth ? smoothRows(meridian, F, P, { steps, ...(smooth === true ? {} : smooth) }) : null;
+  if (smoothed) smoothed.forEach((list, tone) => list.forEach((d) => (buckets[tone].push(d), all.push(d))));
+  for (let i = 0; i < m - 1; i++) {
+    if (smoothed && Math.abs(meridian[i + 1][0] - meridian[i][0]) > 1e-9) continue;
+    const keys = seen[i].map((visible, j) => (visible ? tones[i][j] : null));
+    for (const { key, run } of groupsOf(keys)) {
+      const a = run.map((j) => rings[i][j]);
+      const b = run.map((j) => rings[i + 1][j]).reverse();
+      const d = pathOf(oriented([...a, ...b]), true);
+      buckets[key].push(d);
+      all.push(d);
+    }
+  }
+  const phi = Math.atan2(vV, uV);
+  const flatV = Math.hypot(uV, vV);
+  const rangeOf = (i) => {
+    const ds = meridian[i + 1][0] - meridian[i][0];
+    const dr = meridian[i + 1][1] - meridian[i][1];
+    if (Math.hypot(ds, dr) < 1e-9) return null;
+    if (Math.abs(ds) < 1e-9 || flatV < 1e-9) return -dr * aV > 1e-9 ? [-1, 1] : null;
+    const c = (dr * aV) / (ds * flatV);
+    return ds > 0 ? [Math.max(-1, c), 1] : [-1, Math.min(1, c)];
+  };
+  const arcsOf = (ranges) => {
+    if (ranges.some((range) => !range)) return [];
+    const lo = Math.max(...ranges.map(([x]) => x));
+    const hi = Math.min(...ranges.map(([, x]) => x));
+    if (lo >= hi - 1e-9) return [];
+    const near = Math.acos(Math.min(1, hi));
+    const far = Math.acos(Math.max(-1, lo));
+    if (hi >= 1 && lo <= -1) return [[phi, phi + TAU]];
+    if (hi >= 1) return [[phi - far, phi + far]];
+    if (lo <= -1) return [[phi + near, phi + TAU - near]];
+    return [[phi + near, phi + far], [phi - far, phi - near]];
+  };
+  const along = (s, r, [from, to]) => {
+    const count = Math.max(2, Math.ceil(((to - from) * Math.max(r, 1e-6) * scaleOf(P)) / 1.5));
+    return Array.from({ length: count + 1 }, (_, j) => iso(pointOf(F, s, r, from + ((to - from) * j) / count), P));
+  };
+  const creases = [];
+  for (let i = 1; i < m - 1; i++) {
+    if (meridian[i][2] || meridian[i][1] <= 1e-9) continue;
+    for (const arc of arcsOf([rangeOf(i - 1), rangeOf(i)])) creases.push(pathOf(along(meridian[i][0], meridian[i][1], arc)));
+  }
+  let bevelPath = "";
+  if (bevel > 0 && m > 2) {
+    const ends = [];
+    if (meridian[0][1] <= 1e-9) ends.push([0, 1, 1]);
+    if (meridian[m - 1][1] <= 1e-9) ends.push([m - 2, m - 2, m - 3]);
+    for (const [cap, rim, side] of ends) {
+      const [s, r] = meridian[rim];
+      for (const arc of arcsOf([rangeOf(cap), rangeOf(side)])) {
+        const inset = along(s, Math.max(0, r - bevel), arc);
+        const edge = along(s, r, arc);
+        bevelPath += pathOf([edge[0], ...inset.slice(1, -1), edge[edge.length - 1]]);
+      }
+    }
+  }
+  const { fill: fillPath, outline } = outlineOf(meridian, F, P, { steps: n, fill, hole, rims, smooth, waist, all });
+  return {
+    fill: fillPath,
+    outline,
+    crease: creases.join(""),
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    bevel: bevelPath || undefined,
+    seamless: Boolean(smoothed),
+  };
+}
+
+function shapeOf(meridian, P, smooth) {
+  if (smooth && smooth.radius) {
+    const segments = meridian.slice(0, -1).map(([s0], index) => (Math.abs(meridian[index + 1][0] - s0) > 1e-9 ? { radius: smooth.radius, slope: smooth.slope } : null));
+    return curved(meridian, P, segments);
+  }
+  const curves = smooth && !smooth.slope ? curveRuns(meridian) : null;
+  return curves && curves.some(Boolean) ? curved(meridian, P, curves) : meridian;
+}
+
+function outlineOf(meridian, F, P, { steps = stepsFor(Math.max(...meridian.map(([, r]) => r)), 32, 160, scaleOf(P)), fill = "auto", hole = null, rims = "all", smooth: asked = "auto", waist = 0.5, all = null } = {}) {
+  const smooth = asked === "auto" ? softOf(meridian) : asked;
+  const n = steps;
+  let fillPath;
+  let outline;
+  const shape = shapeOf(meridian, P, smooth);
+  const side = fill === "auto" || fill === "surface" ? sideOf(shape) : null;
+  const surface = side && !hole ? surfaceOf(side, F, P, rims, { slope: smooth && smooth.slope ? smooth.slope : null }) : null;
+  if (surface && (fill === "surface" || surface.gap > waist)) {
+    fillPath = surface.fill;
+    outline = surface.outline;
+  } else if (fill === "hull" || fill === "auto" || fill === "surface") {
+    const most = Math.max(...shape.map(([, r]) => r));
+    const around = Math.min(320, Math.max(n, Math.ceil((TAU * most * scaleOf(P)) / 1.5)));
+    const tagged = [];
+    shape.forEach(([s, r], index) => {
+      for (let j = 0; j < around; j++) tagged.push({ p: iso(pointOf(F, s, r, (j / around) * TAU), P), ring: index });
+    });
+    const hull = hullTagged(tagged);
+    const holePath = hole ? pathOf(Array.from({ length: around }, (_, j) => iso(pointOf(F, hole[0], hole[1], (j / around) * TAU), P)), true) : "";
+    fillPath = pathOf(hull.map(({ p }) => p), true) + holePath;
+    if (rims === "all") {
+      outline = pathOf(hull.map(({ p }) => p), true) + holePath;
+    } else {
+      const keepFirst = rims === "first" || rims === "ends";
+      const keepLast = rims === "last" || rims === "ends";
+      const edges = hull.map((a, index) => {
+        const b = hull[(index + 1) % hull.length];
+        const same = a.ring === b.ring;
+        const keep = !same || (a.ring !== 0 && a.ring !== shape.length - 1) || (keepFirst && a.ring === 0) || (keepLast && a.ring === shape.length - 1);
+        return [a.p, b.p, keep];
+      });
+      outline = chains(edges).map((points) => pathOf(points)).join("") + holePath;
+    }
+  } else {
+    fillPath = all ? all.join("") : (({ shades, top }) => [...shades, top].join(""))(lathe(meridian, F, P, { steps: n, fill: "auto", hole, rims, smooth, waist }));
+    outline = "";
+  }
+  return { fill: fillPath, outline };
+}
+
+const signedArea = (points) => points.reduce((sum, [x, y], index) => {
+  const [nx, ny] = points[(index + 1) % points.length];
+  return sum + x * ny - nx * y;
+}, 0);
+
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+
+const saddleStart = (R, a, angle) => Math.sqrt(Math.max(0, R * R - a * a * Math.cos(angle) ** 2));
+
+function saddleOf(F, a, start, s1, P, { steps = stepsFor(a, 24) } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const n = steps;
+  const angle = (j) => (j / n) * TAU;
+  const from = typeof start === "function" ? start : (t) => saddleStart(start, a, t);
+  const low = Array.from({ length: n }, (_, j) => iso(pointOf(F, from(angle(j)), a, angle(j)), P));
+  const high = Array.from({ length: n }, (_, j) => iso(pointOf(F, s1, a, angle(j)), P));
+  const seen = [];
+  const tones = [];
+  for (let j = 0; j < n; j++) {
+    const normal = radialOf(F, angle(j + 0.5));
+    seen.push(dot3(normal, V) > 1e-6);
+    tones.push(bandOf(dot3(normal, L)));
+  }
+  const buckets = [[], [], [], [], []];
+  const fills = [];
+  const keys = seen.map((visible, j) => (visible ? tones[j] : null));
+  for (const { key, run } of groupsOf(keys)) {
+    const d = pathOf(oriented([...run.map((j) => low[j]), ...run.map((j) => high[j]).reverse()]), true);
+    buckets[key].push(d);
+    fills.push(d);
+  }
+  const capSeen = dot3(F.a, V) > 1e-6;
+  if (capSeen) {
+    const d = pathOf(oriented(high), true);
+    buckets[bandOf(dot3(F.a, L))].push(d);
+    fills.push(d);
+  }
+  const front = runsOf(seen);
+  const back = runsOf(seen.map((visible) => !visible));
+  const edges = [];
+  for (const run of front) {
+    edges.push(pathOf(run.map((j) => low[j])));
+    edges.push(pathOf([low[run[0]], high[run[0]]]), pathOf([low[run[run.length - 1]], high[run[run.length - 1]]]));
+  }
+  for (const run of capSeen ? back : front) edges.push(pathOf(run.map((j) => high[j])));
+  return {
+    fill: fills.join(""),
+    outline: edges.join(""),
+    crease: capSeen ? front.map((run) => pathOf(run.map((j) => high[j]))).join("") : "",
+    top: buckets[4].join(""),
+    shades: buckets.slice(0, 4).map((list) => list.join("")),
+    seamless: true,
+  };
+}
+
+function prismOf(F, polygon, s0, s1, P) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const ring = oriented(polygon.map(([x, y]) => [x, y]));
+  const n = ring.length;
+  const at = (s, [x, y]) => [F.o[0] + F.a[0] * s + F.u[0] * x + F.v[0] * y, F.o[1] + F.a[1] * s + F.u[1] * x + F.v[1] * y, F.o[2] + F.a[2] * s + F.u[2] * x + F.v[2] * y];
+  const low = ring.map((point) => iso(at(s0, point), P));
+  const high = ring.map((point) => iso(at(s1, point), P));
+  const buckets = [[], [], [], [], []];
+  const seen = [];
+  for (let j = 0; j < n; j++) {
+    const [x0, y0] = ring[j];
+    const [x1, y1] = ring[(j + 1) % n];
+    const normal = unit3(add3(mul3(F.u, y1 - y0), mul3(F.v, -(x1 - x0))));
+    const visible = dot3(normal, V) > 1e-6;
+    seen.push(visible);
+    if (visible) buckets[bandOf(dot3(normal, L))].push(pathOf([low[j], low[(j + 1) % n], high[(j + 1) % n], high[j]], true));
+  }
+  const ends = [[s0, low, mul3(F.a, -1)], [s1, high, F.a]];
+  const capSeen = ends.map(([, , normal]) => dot3(normal, V) > 1e-6);
+  ends.forEach(([, points, normal], index) => capSeen[index] && buckets[bandOf(dot3(normal, L))].push(pathOf(points, true)));
+  const hull = hullOf([...low, ...high]);
+  const creases = [];
+  for (let j = 0; j < n; j++) {
+    const prev = (j - 1 + n) % n;
+    const a = [ring[j][0] - ring[prev][0], ring[j][1] - ring[prev][1]];
+    const b = [ring[(j + 1) % n][0] - ring[j][0], ring[(j + 1) % n][1] - ring[j][1]];
+    const sharp = (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(a[0], a[1]) * Math.hypot(b[0], b[1]) || 1) < Math.cos(0.35);
+    if (sharp && seen[j] && seen[prev]) creases.push(pathOf([low[j], high[j]]));
+    ends.forEach(([, points], index) => capSeen[index] && seen[j] && creases.push(pathOf([points[j], points[(j + 1) % n]])));
+  }
+  return { fill: pathOf(hull, true), outline: pathOf(hull, true), crease: creases.join(""), top: buckets[4].join(""), shades: buckets.slice(0, 4).map((list) => list.join("")) };
+}
+
+function stadium(r0, r1, offset, steps = 32) {
+  const circle = (cx, r) => Array.from({ length: steps }, (_, index) => [cx + r * Math.cos((index / steps) * TAU), r * Math.sin((index / steps) * TAU)]);
+  return hullOf([...circle(0, r0), ...circle(offset, r1)]);
+}
+
+function sphereOf(centre, r, P, { steps = 48 } = {}) {
+  const V = viewOf(P);
+  const L = lightOf(P);
+  const F = frameAlong(centre, V);
+  const flat = (p) => iso(p, P);
+  const rim = Array.from({ length: steps }, (_, index) => pointOf(F, 0, r, (index / steps) * TAU));
+  const outline = pathOf(rim.map(flat), true);
+  const capOf = (threshold) => {
+    const points = rim.filter((p) => dot3(sub3(p, centre), L) / r >= threshold).map(flat);
+    const c = dot3(L, V);
+    const LF = frameAlong(add3(centre, mul3(L, r * threshold)), L);
+    const radius = r * Math.sqrt(Math.max(0, 1 - threshold * threshold));
+    for (let index = 0; index < steps; index++) {
+      const p = pointOf(LF, 0, radius, (index / steps) * TAU);
+      if (dot3(sub3(p, centre), V) >= -1e-9) points.push(flat(p));
+    }
+    if (c > threshold) points.push(flat(add3(centre, mul3(V, r))));
+    return points.length > 2 ? pathOf(hullOf(points), true) : "";
+  };
+  const shades = [outline, capOf(BANDS[1]), capOf(BANDS[2]), capOf(BANDS[3])];
+  return { fill: outline, outline, crease: "", top: "", shades, seamless: true };
+}
+
+const disc = (s0, s1, r, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, 0],
+      [s0, r],
+      [s1, r],
+      [s1, 0],
+    ],
+    F,
+    P,
+    { steps: stepsFor(r, 32, 160, scaleOf(P)), ...options },
+  );
+
+const ringBand = (s0, s1, rIn, rOut, F, P, options = {}) =>
+  lathe(
+    [
+      [s0, rIn],
+      [s0, rOut],
+      [s1, rOut],
+      [s1, rIn],
+    ],
+    F,
+    P,
+    { steps: stepsFor(rOut, 32, 160, scaleOf(P)), hole: null, ...options },
+  );
+
+function solidOf(profile, F, P, options = {}) {
+  const first = profile[0];
+  const last = profile[profile.length - 1];
+  const meridian = [[first[0], 0], ...profile, [last[0], 0]];
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(meridian, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function bandOfProfile(profile, F, P, options = {}) {
+  const most = Math.max(...profile.map(([, r]) => r));
+  return lathe(profile, F, P, { steps: stepsFor(most, 32, 160, scaleOf(P)), ...options });
+}
+
+function silhouettePoints(profile, F, P, { samples = 72, slope: given = null, radius = null } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const facing = Math.atan2(vV, uV);
+  const flat = Math.hypot(uV, vV) || 1e-9;
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const radiusAt = radius ?? ((s) => {
+    let index = 1;
+    while (index < profile.length - 1 && profile[index][0] < s) index++;
+    const [sa, ra] = profile[index - 1];
+    const [sb, rb] = profile[index];
+    return ra + ((rb - ra) * (s - sa)) / (sb - sa || 1);
+  });
+  const side = (sign) => {
+    const points = [];
+    for (let step = 0; step <= samples; step++) {
+      const s = s0 + ((s1 - s0) * step) / samples;
+      const h = (s1 - s0) / samples / 2 || 0.01;
+      const slope = given ? given(s) : (radiusAt(Math.min(s1, s + h)) - radiusAt(Math.max(s0, s - h))) / (Math.min(s1, s + h) - Math.max(s0, s - h) || 1);
+      const c = (slope * aV) / flat;
+      if (Math.abs(c) > 1) continue;
+      points.push(pointOf(F, s, radiusAt(s), facing + sign * Math.acos(c)));
+    }
+    return points;
+  };
+  return [side(1), side(-1)];
+}
+
+const silhouetteOf = (profile, F, P, options = {}) =>
+  silhouettePoints(profile, F, P, options)
+    .map((points) => pathOf(points.map((point) => iso(point, P))))
+    .join("");
+
+function profileCurve(profile, { slope = null, radius = null } = {}) {
+  for (let index = 1; index < profile.length; index++) if (profile[index][0] - profile[index - 1][0] <= 1e-9) throw new Error(`profileCurve: s must rise along the profile (point ${index} at s = ${profile[index][0]})`);
+  const segments = curveRuns(profile);
+  const s0 = profile[0][0];
+  const s1 = profile[profile.length - 1][0];
+  const find = (s) => {
+    let lo = 0;
+    let hi = profile.length - 2;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (profile[mid][0] <= s) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  };
+  const linear = (index, s) => {
+    const [sa, ra] = profile[index];
+    const [sb, rb] = profile[index + 1];
+    return [ra + ((rb - ra) * (s - sa)) / (sb - sa), (rb - ra) / (sb - sa)];
+  };
+  const radiusAt = radius ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].radius(at) : linear(index, at)[0];
+  });
+  const slopeAt = slope ?? ((s) => {
+    const at = Math.max(s0, Math.min(s1, s));
+    const index = find(at);
+    return segments[index] ? segments[index].slope(at) : linear(index, at)[1];
+  });
+  return { s0, s1, radius: radiusAt, slope: slopeAt, analytic: Boolean(slope && radius) };
+}
+
+function bandsOf(profile, cuts, F, P, { slope = null, radius = null, steps, rows = 6, rims = "none", fill = "auto", samples = 72 } = {}) {
+  const curve = profileCurve(profile, { slope, radius });
+  const { s0, s1 } = curve;
+  const stops = [s0, ...[...new Set(cuts)].filter((s) => s > s0 + 1e-6 && s < s1 - 1e-6).sort((a, b) => a - b), s1];
+  const most = Math.max(...profile.map(([, r]) => r), ...stops.map((s) => curve.radius(s)));
+  const n = steps ?? stepsFor(most, 32, 160, scaleOf(P));
+  const knot = (s, soft) => (soft ? [s, curve.radius(s), 1] : [s, curve.radius(s)]);
+  const meridianOf = (a, b) => [knot(a), ...profile.filter(([s]) => s > a + 1e-9 && s < b - 1e-9).map(([s, , soft]) => knot(s, soft)), knot(b)];
+  const shading = { slope: curve.slope, radius: curve.radius, rows };
+  const bands = stops.slice(0, -1).map((a, index) => {
+    const b = stops[index + 1];
+    const meridian = meridianOf(a, b);
+    const paths = lathe(meridian, F, P, { steps: n, rims, fill, smooth: shading });
+    const seam = index < stops.length - 2 ? arcOf(F, b, curve.radius(b), P, { slope: curve.slope(b) }) : "";
+    return { s0: a, s1: b, profile: meridian, paths: { ...paths, outline: "" }, outline: paths.outline, seam };
+  });
+  const sidesOf = (from = s0, to = s1, { ends = false, count = samples } = {}) => {
+    const span = [Math.max(s0, from), Math.min(s1, to)];
+    const dense = Array.from({ length: count + 1 }, (_, index) => knot(span[0] + ((span[1] - span[0]) * index) / count, true));
+    const points = silhouettePoints(dense, F, P, { samples: count, slope: curve.slope, radius: curve.radius });
+    const rim = (s) => arcOf(F, s, curve.radius(s), P, { slope: curve.slope(s) });
+    const rimsAt = ends === true ? span : ends === "first" ? [span[0]] : ends === "last" ? [span[1]] : [];
+    return { d: points.map((list) => pathOf(list.map((point) => iso(point, P)))).join("") + rimsAt.map(rim).join(""), points };
+  };
+  return { bands, sidesOf, radius: curve.radius, slope: curve.slope, steps: n, s0, s1 };
+}
+
+function arcOf(F, s, r, P, { slope = 0, steps = 0, least = 0.02, inward = false, from = 0, to = TAU, trim = 0.3 } = {}) {
+  const V = viewOf(P);
+  const aV = dot3(F.a, V);
+  const uV = dot3(F.u, V);
+  const vV = dot3(F.v, V);
+  const flat = Math.hypot(uV, vV);
+  const phi = Math.atan2(vV, uV);
+  const norm = Math.hypot(1, slope);
+  const full = Math.abs(to - from - TAU) < 1e-9;
+  let visible;
+  if (flat < 1e-9) visible = (inward ? slope * aV / norm > least : -slope * aV / norm > least) ? [[phi, phi + TAU]] : [];
+  else if (inward) {
+    const c = (slope * aV - least * norm) / flat;
+    visible = c <= -1 ? [] : c >= 1 ? [[phi, phi + TAU]] : [[phi + Math.acos(c), phi + TAU - Math.acos(c)]];
+  } else {
+    const c = (least * norm + slope * aV) / flat;
+    visible = c >= 1 ? [] : c <= -1 ? [[phi, phi + TAU]] : [[phi - Math.acos(c), phi + Math.acos(c)]];
+  }
+  const at = (t) => iso(pointOf(F, s, r, t), P);
+  const speed = (t) => {
+    const a = at(t - 1e-3);
+    const b = at(t + 1e-3);
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) / 2e-3;
+  };
+  const count = (span) => Math.max(2, Math.ceil(((steps || stepsFor(r, 24, 112)) * span) / TAU), Math.ceil((span * r * scaleOf(P)) / 1.5));
+  const out = [];
+  for (const [a, b] of visible) {
+    if (b - a >= TAU - 1e-9 && full) {
+      const n = count(TAU);
+      out.push(pathOf(Array.from({ length: n }, (_, j) => at(from + (j / n) * TAU)), true));
+      continue;
+    }
+    const pieces = full ? [[a, b, true, true]] : [];
+    if (!full)
+      for (let turn = -2; turn <= 2; turn++) {
+        const lo = Math.max(a + turn * TAU, from);
+        const hi = Math.min(b + turn * TAU, to);
+        if (hi - lo > 1e-6) pieces.push([lo, hi, lo > from + 1e-9, hi < to - 1e-9]);
+      }
+    for (const [lo, hi, limb0, limb1] of pieces) {
+      const span = hi - lo;
+      const cut0 = limb0 && trim > 0 ? Math.min(span * 0.25, trim / (speed(lo) || 1)) : 0;
+      const cut1 = limb1 && trim > 0 ? Math.min(span * 0.25, trim / (speed(hi) || 1)) : 0;
+      const t0 = lo + cut0;
+      const t1 = hi - cut1;
+      const n = count(t1 - t0);
+      out.push(pathOf(Array.from({ length: n + 1 }, (_, j) => at(t0 + ((t1 - t0) * j) / n))));
+    }
+  }
+  return out.join("");
+}
+
+function circleOf(F, s, r, P, steps = 0) {
+  const count = steps || stepsFor(r, 24, 112);
+  return pathOf(
+    Array.from({ length: count }, (_, j) => iso(pointOf(F, s, r, (j / count) * TAU), P)),
+    true,
+  );
+}
+
+function spokesOf(F, s, r0, r1, count, P, { phase = 0, sweep = 0, from = 0, to = TAU } = {}) {
+  const lines = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + from + (index / count) * (to - from);
+    lines.push(pathOf([iso(pointOf(F, s, r0, t), P), iso(pointOf(F, s, r1, t + sweep), P)]));
+  }
+  return lines.join("");
+}
+
+const fadeOf = (value, [lo, hi]) => {
+  const t = Math.max(0, Math.min(1, (value - lo) / (hi - lo || 1e-9)));
+  return t * t * (3 - 2 * t);
+};
+
+function ribsOf(F, s0, s1, r, count, P, { phase = 0, twist = 0, least = 0.12, r1 = r, fade = null, seams = false } = {}) {
+  const V = viewOf(P);
+  const lines = [];
+  const slope = (r1 - r) / (s1 - s0 || 1);
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    const radial = radialOf(F, t + twist / 2);
+    const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+    const facing = dot3(normal, V);
+    const d = pathOf([iso(pointOf(F, s0, r, t), P), iso(pointOf(F, s1, r1, t + twist), P)]);
+    if (fade) {
+      const alpha = fadeOf(facing, fade);
+      if (alpha > 0.02) lines.push({ d, alpha });
+      continue;
+    }
+    if (facing < least) continue;
+    lines.push(d);
+  }
+  const ends = seams ? [seams === "last" ? "" : arcOf(F, s0, r, P, { slope }), seams === "first" ? "" : arcOf(F, s1, r1, P, { slope })].filter(Boolean) : [];
+  if (fade) return [...lines, ...ends.map((d) => ({ d, alpha: 1 }))];
+  return [...lines, ...ends].join("");
+}
+
+function rodOut(F, from, to, r, P, { stroke = 0, ...options } = {}) {
+  const pad = 0.35 / scaleOf(P);
+  const ring = (s) => Array.from({ length: 48 }, (_, index) => iso(pointOf(F, s, r + pad, (index / 48) * TAU), P));
+  return {
+    paths: disc(from - stroke, to, r, F, P, options),
+    clip: pathOf(hullOf([...ring(from), ...ring(to + stroke)]), true),
+    from,
+    to,
+    stroke,
+    reach: to + stroke,
+  };
+}
+
+function dotsOf(F, s, r, count, P, { phase = 0, slope = 0, least = 0.08, all = false, fade = null } = {}) {
+  const V = viewOf(P);
+  const out = [];
+  for (let index = 0; index < count; index++) {
+    const t = phase + (index / count) * TAU;
+    let alpha = 1;
+    if (!all) {
+      const radial = radialOf(F, t);
+      const normal = unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]);
+      const facing = dot3(normal, V);
+      if (fade) alpha = fadeOf(facing, fade);
+      else if (facing < least) continue;
+      if (alpha <= 0.02) continue;
+    }
+    const [x, y] = iso(pointOf(F, s, r, t), P);
+    out.push(alpha < 1 ? [x, y, alpha] : [x, y]);
+  }
+  return out;
+}
+
+function facingOf(F, angle, P, slope = 0) {
+  const radial = radialOf(F, angle);
+  return dot3(unit3([radial[0] - slope * F.a[0], radial[1] - slope * F.a[1], radial[2] - slope * F.a[2]]), viewOf(P));
+}
+
+function fillet(points, radius, perArc = 7, { P = null, tube = 0, margin = 1.3 } = {}) {
+  if (points.length < 3) return points.map((p) => [...p]);
+  const V = P && tube ? viewOf(P) : null;
+  const out = [[...points[0]]];
+  for (let index = 1; index < points.length - 1; index++) {
+    const prev = points[index - 1];
+    const here = points[index];
+    const next = points[index + 1];
+    const into = unit3(sub3(here, prev));
+    const outOf = unit3(sub3(next, here));
+    const cosTurn = Math.max(-1, Math.min(1, dot3(into, outOf)));
+    const turn = Math.acos(cosTurn);
+    if (turn < 1e-3) {
+      out.push([...here]);
+      continue;
+    }
+    const room = Math.min(len3(sub3(here, prev)), len3(sub3(next, here))) * 0.48;
+    const facing = V ? Math.abs(dot3(unit3(cross3(into, outOf)), V)) : 1;
+    const bend = V ? Math.max(radius, (margin * tube) / (0.7 * Math.max(0.05, facing) ** 2)) : radius;
+    const cut = Math.min(bend * Math.tan(turn / 2), room);
+    const a = sub3(here, mul3(into, cut));
+    const b = add3(here, mul3(outOf, cut));
+    const count = Math.max(2, Math.ceil((perArc * turn) / (Math.PI / 2)));
+    for (let step = 0; step <= count; step++) {
+      const t = step / count;
+      const p0 = lerp3(a, here, t);
+      const p1 = lerp3(here, b, t);
+      out.push(lerp3(p0, p1, t));
+    }
+  }
+  out.push([...points[points.length - 1]]);
+  return out;
+}
+
+function resample(points, spacing) {
+  const lengths = [0];
+  for (let index = 1; index < points.length; index++) lengths.push(lengths[index - 1] + len3(sub3(points[index], points[index - 1])));
+  const total = lengths[lengths.length - 1];
+  const count = Math.max(1, Math.round(total / spacing));
+  const out = [];
+  let segment = 1;
+  for (let step = 0; step <= count; step++) {
+    const at = (total * step) / count;
+    while (segment < points.length - 1 && lengths[segment] < at) segment++;
+    const a = points[segment - 1];
+    const b = points[segment];
+    const span = lengths[segment] - lengths[segment - 1] || 1;
+    out.push(lerp3(a, b, Math.min(1, Math.max(0, (at - lengths[segment - 1]) / span))));
+  }
+  return out;
+}
+
+function pathLength(points) {
+  let total = 0;
+  for (let index = 1; index < points.length; index++) total += len3(sub3(points[index], points[index - 1]));
+  return total;
+}
+
+function cut(points, from, to) {
+  const out = [];
+  let walked = 0;
+  for (let index = 1; index < points.length; index++) {
+    const a = points[index - 1];
+    const b = points[index];
+    const length = len3(sub3(b, a));
+    const start = walked;
+    const end = walked + length;
+    if (end >= from && start <= to) {
+      const t0 = Math.max(0, (from - start) / (length || 1));
+      const t1 = Math.min(1, (to - start) / (length || 1));
+      if (!out.length) out.push(lerp3(a, b, t0));
+      out.push(lerp3(a, b, t1));
+    }
+    walked = end;
+  }
+  return out;
+}
+
+const pointAlong = (points, at) => {
+  const piece = cut(points, at, at + 0.01);
+  return piece[0] ?? points[points.length - 1];
+};
+
+function tangentAlong(points, at) {
+  const total = pathLength(points);
+  const a = pointAlong(points, Math.max(0, at - 0.6));
+  const b = pointAlong(points, Math.min(total, at + 0.6));
+  return unit3(sub3(b, a));
+}
+
+function spiral(F, s, r0, r1, a0, a1, steps = 28) {
+  const out = [];
+  for (let index = 0; index <= steps; index++) {
+    const t = index / steps;
+    out.push(pointOf(F, s, r0 + (r1 - r0) * t, a0 + (a1 - a0) * t));
+  }
+  return out;
+}
+
+function arcPoints(F, s, r, a0, a1, steps = 24) {
+  return Array.from({ length: steps + 1 }, (_, index) => pointOf(F, s, r, a0 + ((a1 - a0) * index) / steps));
+}
+
+return {dot3,add3,sub3,mul3,len3,unit3,cross3,lerp3,viewOf,lightOf,scaleOf,bandOf,toneOf,frameAlong,frameOf,pointOf,radialOf,tangentOf,angleToward,hullOf,runsOf,stepsFor,curveRuns,softOf,lathe,outlineOf,saddleStart,saddleOf,prismOf,stadium,sphereOf,disc,ringBand,solidOf,bandOfProfile,silhouettePoints,silhouetteOf,profileCurve,bandsOf,arcOf,circleOf,spokesOf,fadeOf,ribsOf,rodOut,dotsOf,facingOf,fillet,resample,pathLength,cut,pointAlong,tangentAlong,spiral,arcPoints};})();
+// ---- models.js
+// Pure models: inputs in, every output out. No drawing here.
+const M = {
+  collide({ m1, m2, v1, v2 }) {
+    const s = m1 + m2;
+    const v1f = ((m1 - m2) / s) * v1 + ((2 * m2) / s) * v2;
+    const v2f = ((2 * m1) / s) * v1 + ((m2 - m1) / s) * v2;
+    return { v1f, v2f, ke0: 0.5 * (m1 * v1 ** 2 + m2 * v2 ** 2), ke1: 0.5 * (m1 * v1f ** 2 + m2 * v2f ** 2), p0: m1 * v1 + m2 * v2, p1: m1 * v1f + m2 * v2f, meet: v1 > v2 };
+  },
+  sales({ N, P, C }) {
+    const rev = N.map((n, i) => n * P[i]);
+    const prof = N.map((n, i) => n * (P[i] - C[i]));
+    const sum = (a) => a.reduce((x, y) => x + y, 0);
+    return { rev, prof, sold: sum(N), revenue: sum(rev), profit: sum(prof) };
+  },
+  // Gaussian elimination with partial pivoting, the job backslash does for a square matrix
+  solve(A, b) {
+    const n = b.length, a = A.map((r, i) => [...r, b[i]]);
+    for (let c = 0; c < n; c++) {
+      let p = c;
+      for (let r = c + 1; r < n; r++) if (Math.abs(a[r][c]) > Math.abs(a[p][c])) p = r;
+      [a[c], a[p]] = [a[p], a[c]];
+      for (let r = c + 1; r < n; r++) {
+        const f = a[r][c] / a[c][c];
+        for (let j = c; j <= n; j++) a[r][j] -= f * a[c][j];
+      }
+    }
+    const u = Array(n).fill(0);
+    for (let r = n - 1; r >= 0; r--) {
+      let s = a[r][n];
+      for (let j = r + 1; j < n; j++) s -= a[r][j] * u[j];
+      u[r] = s / a[r][r];
+    }
+    return u;
+  },
+  // Resistances in kilohms, so currents come out in milliamps
+  circuit({ Va, Vb, R1, R2, R3 }) {
+    const A = [[-1, -R1, 0, 0], [-1, 0, -R2, 0], [1, 0, 0, -R3], [0, 1, 1, -1]], b = [-Va, -Vb, 0, 0];
+    const [v3, I1, I2, I3] = M.solve(A, b).map((x) => (Math.abs(x) < 1e-12 ? 0 : x));
+    return { A, b, v3, I1, I2, I3 };
+  },
+  // Repeatable random stream (mulberry32)
+  rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  },
+  // Points on the square from -1 to 1; counts at every power of ten up to 1e6
+  shower(seed, total, keep) {
+    const r = M.rng(seed), pts = [], marks = [];
+    let nin = 0, next = 10;
+    for (let i = 1; i <= total; i++) {
+      const x = 2 * r() - 1, y = 2 * r() - 1, hit = x * x + y * y <= 1;
+      if (hit) nin++;
+      if (i <= keep) pts.push([x, y, hit, nin]);
+      if (i === next) { marks.push({ n: i, nin }); next *= 10; }
+    }
+    return { pts, marks };
+  },
+  area(nin, n, R) { return n ? (nin / n) * 4 * R * R : NaN; },
+  spring({ k, m, dt, x0 }, Tf = 5) {
+    const n = Math.round(Tf / dt), w = Math.sqrt(k / m);
+    const t = [0], xe = [x0], xv = [x0], ex = [x0];
+    let e = x0, ve = 0, x = x0, v = 0;
+    const E0 = 0.5 * k * x0 * x0;
+    for (let i = 1; i <= n; i++) {
+      const vn = ve - (k * e / m) * dt;
+      e += 0.5 * (vn + ve) * dt; ve = vn;
+      const h = v - (k * x / m) * dt / 2;
+      x += h * dt; v = h - (k * x / m) * dt / 2;
+      t.push(i * dt); xe.push(e); xv.push(x); ex.push(x0 * Math.cos(w * i * dt));
+    }
+    return { t, xe, xv, ex, T: (2 * Math.PI) / w, n, growth: Math.sqrt(1 + (w * dt) ** 2 / 2), peakE: xe.reduce((a, b) => Math.max(a, Math.abs(b)), 0), peakV: xv.reduce((a, b) => Math.max(a, Math.abs(b)), 0), rE: (0.5 * k * e * e + 0.5 * m * ve * ve) / E0, rV: (0.5 * k * x * x + 0.5 * m * v * v) / E0 };
+  },
+};
+
+// ---- figs.js
+// Isometric figures. k is the anatomy kit, G its lathe module.
+// Each figure: { svg: static markup with <g data-l="name"> layers, draw(root, values, out, clock) }.
+const FIG = (() => {
+  const W = 640, H = 380;
+  const S = k.solidSvg, L = k.lineSvg, D = k.dotsSvg;
+  const layer = (n, html = "") => `<g data-l="${n}">${html}</g>`;
+  const put = (root, n, html) => { const g = root.querySelector(`[data-l="${n}"]`); if (g._h !== html) { g.innerHTML = html; g._h = html; } };
+  const shift = (root, n, P, by) => root.querySelector(`[data-l="${n}"]`).setAttribute("transform", k.translateAlong(P, by));
+  const wrap = (label, body, view) => k.figureSvg({ width: W, height: H, label, body }).replace(/viewBox="[^"]*"/, `viewBox="${view}"`);
+  const lim = (x, a, b) => Math.min(b, Math.max(a, x));
+  const box = (P, x, y, z, w, d, h, o = {}) => S(k.slabOf({ x, y, w, d, r: o.r ?? 1.5 }, z, h, P, 4, o.b ?? 0.5), o);
+  const can = (P, x, y, z, r, h, o = {}) => S(k.cylinder(x, y, r, z, h, P, o.n ?? 28, o.b ?? 0), o);
+  const screws = (P, pts, z, r = 2) => L(pts.map(([x, y]) => k.ring(x, y, r, z, P, 14)).join(""), { tone: "lo" }) + D(pts.map(([x, y]) => k.iso([x, y, z], P)), { size: 0.7 });
+  const text = (P, at, z, s, o = {}) => k.faceTextSvg(k.topMatrix(at, z, P, "x"), s, { size: 7, tone: "mid", ...o });
+
+  // Base plate on feet, with groove, corner screws and a maker's label plate
+  function base(P, B, h = 12, label = [B.x + B.w - 52, B.y + 10]) {
+    const by = [...k.corners(B, 18)].sort((a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P));
+    let s = `<path class="iso-halo" d="${k.haloOf(B, -h - 6, h, P)}"/>`;
+    for (const [x, y] of by) s += can(P, x, y, -h - 6, 8, 2, { tone: "lo" }) + can(P, x, y, -h - 4, 6, 4, { tone: "mid" });
+    s += S(k.slabOf(B, -h, h, P, 8, 1.4), { tone: "mid", inner: L(k.sideSeam(B, -h + 3, P, 8), { tone: "faint" }) });
+    s += L(k.planOutline(k.insetPlan(B, 4.5), 0, P), { tone: "lo" }) + screws(P, k.corners(B, 11), 0, 2.6);
+    if (label) {
+      const q = { x: label[0], y: label[1], w: 34, d: 13, r: 2 };
+      s += S(k.slabOf(q, 0, 0.8, P, 4), { tone: "mid" }) + L(k.planOutline(k.insetPlan(q, 1.6), 0.8, P), { tone: "faint" });
+      s += L([[6, 24, 4], [6, 28, 6.5], [6, 18, 9]].map(([a, b, y]) => k.lineOnTop([q.x + a, q.y + y], [q.x + b, q.y + y], 0.8, P)).join(""), { tone: "lo", free: true });
+    }
+    return s;
+  }
+  function ruler(P, x, y, w, step, every, d = 8) {
+    const t = k.topTicks(x + 4, x + w - 4, step, every, y + 0.8, 0.8, [2.4, 4.6], P);
+    return S(k.slabOf({ x, y, w, d, r: 1 }, 0, 0.8, P, 3), { tone: "lo", crease: "none" }) + L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" });
+  }
+  const knob = (P, x, y, z, r = 5, h = 4) => can(P, x, y, z, r, h) + L(k.knurl(x, y, r, z, z + h, 26, P), { tone: "lo" }) + L(k.lineOnTop([x, y], [x + r, y], z + h, P), { tone: "hi" }) + D([k.iso([x, y, z + h], P)], { size: 0.7, tone: "hi" });
+
+  // ---------------------------------------------------------------- 1. air track
+  const track = (() => {
+    const B = { x: -156, y: -52, w: 312, d: 128, r: 9 }, V = 9, ROW = [36, 56];
+    const P = k.fitProjection([...k.boxCorners(B, -18, 0), [-150, -40, 62], [60, -10, 62]], W, 318, { pad: 16, azimuth: 58, elevation: 33 });
+    let s = base(P, B, 12, [104, -44]);
+    // blower: feeds the hollow beam
+    s += box(P, -148, -46, 0, 44, 25, 4, { tone: "lo" }) + box(P, -146, -44, 4, 40, 21, 22, { r: 3, b: 0.8 });
+    s += L(k.planOutline({ x: -142, y: -40, w: 22, d: 13, r: 2 }, 26, P), { tone: "faint" }) + knob(P, -113, -33, 26, 4.4, 4);
+    s += L([-139, -134, -129, -124].map((x) => k.lineOnTop([x, -40], [x, -27], 26, P)).join(""), { tone: "lo" });
+    s += box(P, -132, -23, 8, 12, 9, 9, { tone: "mid", r: 1 });
+    // beam on three saddles
+    for (const x of [-122, -8, 106]) s += box(P, x, -20, 0, 16, 40, 5, { tone: "mid", r: 2 }) + screws(P, [[x + 8, -16.5], [x + 8, 16.5]], 5, 1.5);
+    s += box(P, -140, -12, 5, 280, 24, 13, { tone: "mid", r: 1 });
+    s += L(k.lineOnTop([-140, -5], [140, -5], 18, P) + k.lineOnTop([-140, 5], [140, 5], 18, P), { tone: "faint" });
+    s += L(k.segment([-140, 12, 11], [140, 12, 11], P), { tone: "faint" });
+    const holes = [];
+    for (let x = -132; x <= 132; x += 8) holes.push(k.iso([x, 0, 18], P), k.iso([x + 4, -8.5, 18], P), k.iso([x + 4, 8.5, 18], P));
+    s += D(holes, { size: 0.75, tone: "mid" });
+    // end stops
+    s += box(P, -146, -14, 0, 7, 28, 33, { r: 1.2 }) + screws(P, [[-142.5, -9], [-142.5, 9]], 33, 1.4);
+    s += L(k.coil(-139, -131, [0, 26], 3.6, 3, "x", P).back, { tone: "lo" }) + L(k.coil(-139, -131, [0, 26], 3.6, 3, "x", P).front, { tone: "mid" });
+    const stop2 = L(k.coil(131, 139, [0, 26], 3.6, 3, "x", P).back, { tone: "lo" }) + L(k.coil(131, 139, [0, 26], 3.6, 3, "x", P).front, { tone: "mid" }) + box(P, 139, -14, 0, 7, 28, 33, { r: 1.2 }) + screws(P, [[142.5, -9], [142.5, 9]], 33, 1.4);
+    // two velocity scales on the deck, zero in the middle
+    let g = "";
+    ROW.forEach((y, i) => {
+      g += S(k.slabOf({ x: -138, y: y - 6, w: 276, d: 13, r: 1.4 }, 0, 2.4, P, 3), { tone: "mid" });
+      const t = k.topTicks(-126, 126, V, 5, y - 5.4, 2.4, [2.4, 2.4], P);
+      const majors = [-10, -5, 0, 5, 10].map((v) => k.lineOnTop([v * V, y - 6], [v * V, y - 1], 2.4, P)).join("");
+      g += L(t.minor + t.major, { tone: "lo" }) + L(majors, { tone: "hi" });
+      g += L(k.lineOnTop([-138, y + 2.6], [138, y + 2.6], 2.4, P), { tone: "faint" });
+      g += D([k.iso([134, y, 2.4], P)], { size: 0.7 }) + text(P, [-136, y + 4], 2.4, String(i + 1), { size: 9, tone: "hi" });
+    });
+    const HL = 19;
+    function cart(m, square) {
+      const half = 17;
+      let c = box(P, -half, -17, 9, half * 2, 5, 11, { r: 1 });
+      c += S(k.slabOf({ x: -half, y: -17, w: half * 2, d: 34, r: 2 }, 20, 4, P, 4, 0.6), { tone: "hi" });
+      c += S(k.slabOf({ x: -half, y: 12, w: half * 2, d: 5, r: 1 }, 9, 11, P, 3), { tone: "hi" });
+      c += D([-13, -4.5, 4.5, 13].map((x) => k.iso([x, 17, 14], P)), { size: 0.7 });
+      c += screws(P, [[-13.5, -13], [13.5, -13], [-13.5, 13], [13.5, 13]], 24, 1.4);
+      const side = square ? -1 : 1; // spring bumper faces the other cart
+      const bump = box(P, side > 0 ? 17 : -19, -4, 14, 2, 8, 7, { r: 0.6, b: 0 });
+      let z = 24;
+      let pile = can(P, 0, 0, z, 3, 1.6);
+      z += 1.6;
+      for (let left = m; left > 0.01; left -= 1) {
+        const h = 3 * Math.min(1, left);
+        pile += square ? S(k.slabOf({ x: -10, y: -10, w: 20, d: 20, r: 2 }, z, h, P, 4), { tone: "hi", crease: "lo" }) : S(k.cylinder(0, 0, 11, z, h, P, 32), { tone: "hi", crease: "lo" });
+        z += h;
+      }
+      pile += can(P, 0, 0, z, 1.8, 4, { n: 14 }) + can(P, 0, 0, z + 4, 3, 2, { n: 18 }) + L(k.knurl(0, 0, 3, z + 4, z + 6, 14, P), { tone: "lo" });
+      return side > 0 ? c + bump + pile : bump + c + pile;
+    }
+    const pointer = (v, y, lit) => {
+      const x = lim(v * V, -122, 122);
+      return lit
+        ? S(k.slabOf({ x: x - 3, y: y - 2.5, w: 6, d: 10, r: 1 }, 2.4, 7, P, 3, 0.4), { lit: true, className: "pin" }) + L(k.lineOnTop([x, y - 2.5], [x, y + 7.5], 9.4, P), { tone: "lit" })
+        : S(k.slabOf({ x: x - 3, y: y - 0.5, w: 6, d: 7, r: 1 }, 2.4, 2.4, P, 3), { tone: "mid" });
+    };
+    return {
+      dur: 4.4,
+      svg: wrap("Two carts on an air track. A blower feeds a drilled beam. Weights stacked on each cart show its mass. Two scales on the deck carry a flat marker for the starting velocity and a tall marker for the final velocity of each cart.", [s, layer("c1"), layer("c2"), stop2, g, layer("ptr")], "80 44 480 272"),
+      draw(root, v, o, t) {
+        put(root, "c1", cart(v.m1, false)); put(root, "c2", cart(v.m2, true));
+        put(root, "ptr", pointer(v.v1, ROW[0], false) + pointer(v.v2, ROW[1], false) + pointer(o.v1f, ROW[0], true) + pointer(o.v2f, ROW[1], true));
+        const HIT = 1.8, vm = Math.max(Math.abs(v.v1), Math.abs(v.v2), Math.abs(o.v1f), Math.abs(o.v2f), 0.01);
+        const q = 92 / vm / HIT;
+        let x1, x2;
+        if (o.meet) {
+          const u = lim(t, 0, HIT * 2) - HIT;
+          x1 = -HL + (u < 0 ? v.v1 : o.v1f) * u * q; x2 = HL + (u < 0 ? v.v2 : o.v2f) * u * q;
+        } else { // they never touch: both just keep going
+          const u = lim(t, 0, HIT * 2) / 2;
+          x1 = -HL - 6 + v.v1 * u * q * 0.9; x2 = HL + 6 + v.v2 * u * q * 0.9;
+        }
+        shift(root, "c1", P, [lim(x1, -113, 113), 0, 0]); shift(root, "c2", P, [lim(x2, -113, 113), 0, 0]);
+      },
+      phase: (t, o) => (!o.meet ? "carts never meet" : t < 1.8 ? "before" : "after"),
+    };
+  })();
+
+  // ---------------------------------------------------------------- 2. shelf of cartons
+  const shelf = (() => {
+    const B = { x: -172, y: -40, w: 344, d: 92, r: 9 }, HZ = 0.112, TH = 1.2, LX = (i) => -140 + i * 77;
+    const P = k.fitProjection([...k.boxCorners(B, -18, 0), [-160, -26, 130]], W, 340, { pad: 14, azimuth: 62, elevation: 28 });
+    let s = base(P, B, 12, null);
+    // price mast at the left end
+    s += box(P, -166, -34, 0, 20, 20, 5, { r: 2 }) + screws(P, [[-162, -30], [-150, -18]], 5, 1.5) + box(P, -160, -28, 5, 9, 9, 121, { r: 0.6 });
+    let a = "", b = "";
+    for (let p = 0; p <= 1000; p += 100) { const z = 8 + p * HZ; (p % 500 ? (a += k.segment([-160, -19, z], [-156, -19, z], P)) : (b += k.segment([-160, -19, z], [-151, -19, z], P))); }
+    s += L(a, { tone: "lo" }) + L(b, { tone: "hi" });
+    s += box(P, -161.5, -29.5, 126, 12, 12, 3, { r: 1 });
+    // back rail ties the lanes together
+    s += box(P, -150, -30, 0, 316, 4, 5, { tone: "lo", r: 0.8 });
+    let pal = "";
+    for (let i = 0; i < 4; i++) {
+      const x = LX(i);
+      for (const y of [-22, -3, 16]) pal += box(P, x - 2, y, 0, 74, 6, 3, { tone: "lo", r: 0.6, b: 0 });
+      for (let j = 0; j < 9; j++) pal += box(P, x - 2 + j * 8.4, -24, 3, 6.8, 48, 2.4, { tone: "mid", r: 0.5, b: 0 });
+      pal += D([-19, 0, 19].flatMap((y) => [0, 8].map((j) => k.iso([x + 1.4 + j * 8.4, y, 5.4], P))), { size: 0.6 });
+    }
+    for (let i = 0; i < 4; i++) pal += text(P, [LX(i) + 32, 36.5], 0, String(i + 1), { size: 11, tone: "hi" });
+    s += pal + ruler(P, -146, 40, 310, 6, 5, 6);
+    function lane(i, n, p, c, on) {
+      const x = LX(i), z = 5.4, h = Math.max(0.6, p * HZ), w = n * TH, y0 = -18, d = 34;
+      let g = "";
+      if (n > 0) {
+        let lines = "";
+        for (let j = 1; j < n; j++) lines += k.segment([x + j * TH, y0 + d, z], [x + j * TH, y0 + d, z + h], P) + k.lineOnTop([x + j * TH, y0], [x + j * TH, y0 + d], z + h, P);
+        const hc = Math.min(h, c * HZ);
+        const seam = c < p && c > 0 ? L(k.segment([x, y0 + d, z + hc], [x + w, y0 + d, z + hc], P) + k.segment([x + w, y0, z + hc], [x + w, y0 + d, z + hc], P), { tone: "hi" }) : "";
+        const tape = k.lineOnTop([x, -1], [x + w, -1], z + h, P);
+        const gain = c < p ? `<path class="gain" d="${k.pathOf([[x, y0 + d, z + hc], [x + w, y0 + d, z + hc], [x + w, y0 + d, z + h], [x, y0 + d, z + h]].map((q) => k.iso(q, P)), true)}"/>` : "";
+        g += S(k.slabOf({ x, y: y0, w, d, r: 0 }, z, h, P, 1), { tone: "hi", crease: "lo", lit: on, inner: gain + L(lines, { tone: "lo" }) + L(tape, { tone: "faint" }) + seam });
+      }
+      // cost gauge: a bar across the lane, set at the cost
+      const zc = z + c * HZ, yb = 21;
+      g += box(P, x - 3.4, yb - 0.5, 0, 4, 5, 4, { r: 0.8, b: 0 }) + box(P, x + 71, yb - 0.5, 0, 4, 5, 4, { r: 0.8, b: 0 });
+      g += box(P, x - 2.6, yb + 0.6, 4, 2.4, 2.8, Math.max(1, zc - 2), { r: 0.5, b: 0 }) + box(P, x + 71.8, yb + 0.6, 4, 2.4, 2.8, Math.max(1, zc - 2), { r: 0.5, b: 0 });
+      g += box(P, x - 4, yb, zc, 80, 4, 1.8, { r: 0.6, b: 0, tone: on ? "hi" : "mid" });
+      g += D([k.iso([x - 1.4, yb + 2, zc + 1.8], P), k.iso([x + 73, yb + 2, zc + 1.8], P)], { size: 0.7 });
+      return g;
+    }
+    return {
+      svg: wrap("Four pallets of cartons on a long base. Every thin carton is one bedroom set sold, as tall as its price. A bar across each pallet stands at the cost, and the tinted part of the cartons above the bar is profit.", [s, layer("lanes")], "78 3 484 334"),
+      draw(root, v) { put(root, "lanes", [0, 1, 2, 3].map((i) => lane(i, v.N[i], v.P[i], v.C[i], i === v.i)).join("")); },
+    };
+  })();
+
+  // ---------------------------------------------------------------- 3. water model of the circuit
+  const water = (() => {
+    const B = { x: -146, y: -50, w: 292, d: 160, r: 9 }, Z0 = 16, VZ = 8.6, X = { a: -104, c: 0, b: 104 }, RB = 13, GY = 82;
+    const P = k.fitProjection([...k.boxCorners(B, -18, 0), [-104, -24, Z0 + 12 * VZ + 26], [104, -24, Z0 + 12 * VZ + 12]], W, 356, { pad: 14, azimuth: 60, elevation: 30 });
+    const zOf = (u) => Z0 + u * VZ;
+    let s = base(P, B, 12, [-20, -44]);
+    // return channels cut in the deck, ground sump back to both pumps
+    const ch = [{ x: X.a - 4, y: GY - 4, w: X.b - X.a + 8, d: 8, r: 3 }, { x: X.a - 4, y: 14, w: 8, d: GY - 10, r: 3 }, { x: X.b - 4, y: 14, w: 8, d: GY - 10, r: 3 }];
+    s += L(k.onTop([[X.a - 4, 14], [X.a - 4, GY + 4], [X.b + 4, GY + 4], [X.b + 4, 14], [X.b - 4, 14], [X.b - 4, GY - 4], [X.a + 4, GY - 4], [X.a + 4, 14]], 0, P, true), { tone: "mid" });
+    s += L(k.onTop([[X.a, 16], [X.a, GY], [X.b, GY], [X.b, 16]], 0, P), { tone: "lo", flow: true, free: true });
+    s += text(P, [X.a + 20, 30], 0, "v1", { size: 12, tone: "hi" }) + text(P, [X.c + 14, 34], 0, "v3", { size: 12, tone: "hi" }) + text(P, [X.b - 32, 34], 0, "v2", { size: 12, tone: "hi" }) + text(P, [26, GY - 10], 0, "0 V", { size: 12, tone: "hi" });
+    function mast(x, top) { // scale post behind each basin
+      let m = box(P, x - 9, -36, 0, 18, 18, 5, { r: 2 }) + screws(P, [[x - 5.5, -32], [x + 5.5, -22]], 5, 1.3) + box(P, x - 4, -31, 5, 8, 7, top - 5, { r: 0.6 });
+      let lo = "", hi = "";
+      for (let u = 0; u <= 12; u++) { const z = zOf(u); const l = k.segment([x - 4, -24, z], [x + (u % 6 ? -0.5 : 4), -24, z], P); u % 6 ? (lo += l) : (hi += l); }
+      return m + L(lo, { tone: "lo" }) + L(hi, { tone: "hi" }) + box(P, x - 5, -32, top, 10, 9, 2.4, { r: 1 });
+    }
+    function pump(x) {
+      return box(P, x - 17, -14, 0, 34, 28, 4, { tone: "lo", r: 3 }) + box(P, x - 15, -12, 4, 30, 24, 11, { r: 3, b: 0.8 }) + L(k.planOutline({ x: x - 12, y: -9, w: 24, d: 18, r: 2 }, 15, P), { tone: "faint" })
+        + D([k.iso([x - 11, 12, 9], P), k.iso([x - 7, 12, 9], P), k.iso([x - 3, 12, 9], P)], { size: 0.8 });
+    }
+    function basin(x, y, z, lit, foot) {
+      let g = foot;
+      g += can(P, x, y, z - 9, RB - 5, 3, { n: 26 }) + S(k.cylinder(x, y, RB, z - 6, 10, P, 40, 0.6), { tone: "hi", crease: "lo", lit });
+      g += L(k.sideArc(x, y, RB, z - 2.5, P), { tone: "faint" });
+      g += `<path class="pool" d="${k.ring(x, y, RB - 2.4, z + 4, P, 40)}"/>` + L(k.ring(x, y, RB - 2.4, z + 4, P, 40), { tone: "mid" });
+      return g;
+    }
+    const riser = (x, y, z, r = 3) => (z > 16 ? can(P, x, y, 15, r, z - 9 - 15, { n: 18, crease: "none" }) + (z > 45 ? L(k.sideArc(x, y, r, 30, P, 12), { tone: "lo" }) : "") : "");
+    const arm = (x, z) => box(P, x - 2.5, -26, z - 6, 5, 14, 5, { r: 0.8, b: 0 });
+    function pipe(a, b, r) { // a, b: basin centres; ends sit on the basin walls
+      const f = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / f, (b[1] - a[1]) / f];
+      const p = [a[0] + u[0] * RB, a[1] + u[1] * RB, a[2]], q = [b[0] - u[0] * RB, b[1] - u[1] * RB, b[2]];
+      const len = G.len3(G.sub3(q, p)), F = G.frameAlong(p, G.unit3(G.sub3(q, p)));
+      const near = G.dot3(F.a, G.viewOf(P)) > 0;
+      const c1 = S(G.disc(0, 4, r + 2.2, F, P), { tone: "mid" }), c2 = S(G.disc(len - 4, len, r + 2.2, F, P), { tone: "mid" });
+      const body = S(G.disc(4, len - 4, r, F, P), { tone: "hi", crease: "none", inner: L([0.25, 0.5, 0.75].map((h) => G.arcOf(F, len * h, r, P)).join(""), { tone: "faint" }) });
+      return { html: near ? c1 + body + c2 : c2 + body + c1, p, q, r, len };
+    }
+    const beads = (pp, i, t) => { // spacing 14 units; speed follows the current, sign and all
+      if (Math.abs(i) < 1e-6) return "";
+      const V = G.viewOf(P), gap = 14, off = (((i * 9 * t) % gap) + gap) % gap, pts = [];
+      for (let q = 6 + off; q < pp.len - 5; q += gap) { const h = q / pp.len, c = G.lerp3(pp.p, pp.q, h); pts.push(k.iso(G.add3(c, G.mul3(V, pp.r)), P)); }
+      return `<g class="beads">${pts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9"/>`).join("")}</g>`;
+    };
+    const rOf = (R) => 5.6 * R ** -0.33;
+    let keep = null;
+    return {
+      dur: 1e9,
+      svg: wrap("A water model of the circuit. Three round basins hang on scale posts at heights equal to the node voltages. Pumps lift water to basins 1 and 2. Sloping pipes for R1, R2 and R3 join them to basin 3 in the middle and to the ground sump in front.", [s, layer("m1", mast(X.a, zOf(12) + 8)), layer("m3", mast(X.c, zOf(12) + 8)), layer("m2", mast(X.b, zOf(12) + 8)), layer("all"), layer("flow1"), layer("mid"), layer("flow2"), layer("flow3"), layer("end")], "98 14 444 340"),
+      draw(root, v, o, t) {
+        const A = [X.a, 0, zOf(v.Va)], C = [X.c, 0, zOf(o.v3)], Bn = [X.b, 0, zOf(v.Vb)], Gd = [0, GY, zOf(0)];
+        const p1 = pipe(A, C, rOf(v.R1)), p2 = pipe(Bn, C, rOf(v.R2)), p3 = pipe(C, Gd, rOf(v.R3));
+        const stand = box(P, -11, -11, 0, 22, 22, 4, { r: 3 }) + (C[2] - 9 > 5 ? can(P, 0, 0, 4, 3, C[2] - 13, { n: 18, crease: "none" }) : "");
+        put(root, "all", pump(X.a) + arm(X.a, A[2]) + basin(X.a, 0, A[2], false, riser(X.a, 0, A[2])) + p1.html);
+        put(root, "flow1", beads(p1, o.I1, t));
+        put(root, "mid", arm(X.c, C[2]) + basin(X.c, 0, C[2], true, stand) + p2.html + pump(X.b) + arm(X.b, Bn[2]) + basin(X.b, 0, Bn[2], false, riser(X.b, 0, Bn[2])));
+        put(root, "flow2", beads(p2, o.I2, t));
+        put(root, "flow3", p3.html + beads(p3, o.I3, t));
+        put(root, "end", box(P, -20, GY - 17, 0, 40, 34, 3, { r: 4, tone: "lo" }) + can(P, 0, GY, 3, 9, 4) + basin(0, GY, Gd[2], false, ""));
+      },
+    };
+  })();
+
+  // ---------------------------------------------------------------- 4. point dropper over a tray
+  const tray = (() => {
+    const B = { x: -112, y: -100, w: 224, d: 200, r: 10 }, HZ = 58, half = (R) => 36 + 9 * R, FL = 5;
+    const P = k.fitProjection([...k.boxCorners(B, -18, 0), [-98, -80, HZ + 14], [98, 80, HZ + 14]], W, H, { pad: 16, azimuth: 45, elevation: 44 });
+    let s = base(P, B, 12, null);
+    const rail = (x) => box(P, x - 6, -90, 0, 12, 180, 5, { r: 1.5 }) + L(k.lineOnTop([x, -90], [x, 90], 5, P), { tone: "lo" }) + screws(P, [[x - 3, -82], [x - 3, 82], [x + 3, 0]], 5, 1.4);
+    s += rail(-98);
+    const dots = (list, hit) => { let d = ""; for (const [x, y] of list) d += `M${x.toFixed(1)} ${y.toFixed(1)}h.01`; return d ? `<path class="${hit ? "in" : "out"}" d="${d}"/>` : ""; };
+    return {
+      svg: wrap("A square tray with a round rim fixed inside it, touching all four walls. A gantry carries a drop tube over the tray and drops points at random places. Points inside the rim and outside it have different colours.", [s, layer("tray"), layer("pts"), layer("ball"), layer("rail2", rail(98)), layer("gan")], "104 54 432 320"),
+      head: [0, 0, 1],
+      draw(root, v, o) {
+        const h = half(v.R), key = `${v.R}|${v.seed}|${o.shown}`;
+        if (key !== root._k) {
+          root._k = key;
+          const T = { x: -h - 4, y: -h - 4, w: 2 * h + 8, d: 2 * h + 8, r: 3 };
+          let g = S(k.slabOf(T, 0, FL, P, 4, 0.5), { tone: "hi" }) + L(k.planOutline(k.insetPlan(T, 4), FL, P, 1), { tone: "mid" });
+          const step = h / v.R; let tk = "";
+          for (let u = -Math.floor(v.R); u <= v.R; u++) tk += k.lineOnTop([u * step, h + 4], [u * step, h], FL, P) + k.lineOnTop([h + 4, u * step], [h, u * step], FL, P);
+          g += L(tk, { tone: "mid" });
+          const f = G.frameAlong([0, 0, FL], [0, 0, 1]);
+          g += L(k.ring(0, 0, h, FL, P, 90), { tone: "hi" }) + L(k.ring(0, 0, h - 2, FL, P, 90), { tone: "lo" });
+          g += D([k.iso([0, 0, FL], P)], { size: 1, tone: "hi" });
+          put(root, "tray", g);
+          const a = [], b = [];
+          for (let i = 0; i < o.shown; i++) { const q = o.pts[i]; (q[2] ? a : b).push(k.iso([q[0] * h, q[1] * h, FL], P)); }
+          root.querySelector('[data-l="pts"]').innerHTML = dots(b, false) + dots(a, true);
+        }
+        const [hx, hy, fall] = this.head, x = hx * h, y = hy * h;
+        const leg = (lx) => box(P, lx - 5, y - 9, 5, 10, 18, 4, { r: 1.5 }) + box(P, lx - 3, y - 4, 9, 6, 8, HZ - 9, { r: 0.8, b: 0 }) + D([k.iso([lx + 3, y, 16], P), k.iso([lx + 3, y, HZ - 6], P)], { size: 0.8 });
+        const car = box(P, x - 9, y - 8, HZ - 2, 18, 16, 10, { r: 2 }) + can(P, x, y, HZ - 12, 4, 10, { n: 20 }) + can(P, x, y, HZ + 8, 5, 6, { n: 24 }) + L(k.knurl(x, y, 5, HZ + 8, HZ + 14, 22, P), { tone: "lo" }) + screws(P, [[x - 6.5, y + 5], [x + 6.5, y + 5]], HZ + 8, 1.2);
+        put(root, "gan", leg(-98) + leg(98) + box(P, -102, y - 6, HZ, 204, 3.4, 5, { r: 0.8, b: 0 }) + box(P, -102, y + 2.6, HZ, 204, 3.4, 5, { r: 0.8, b: 0 }) + car);
+        const c = k.iso([x, y, FL + (HZ - 12 - FL) * (1 - fall)], P);
+        put(root, "ball", o.shown ? `<circle class="fall ${o.last ? "in" : "out"}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3"/>` : "");
+      },
+    };
+  })();
+
+  // ---------------------------------------------------------------- 5. two spring rigs
+  const spring = (() => {
+    const B = { x: -152, y: -72, w: 304, d: 144, r: 9 }, SC = 170, Y = [-36, 30], ZR = 24, STOP = 0.5;
+    const P = k.fitProjection([...k.boxCorners(B, -18, 0), [-140, -36, 60]], W, 330, { pad: 14, azimuth: 58, elevation: 34 });
+    const s = base(P, B, 12, null);
+    const post = (x, y) => box(P, x - 7, y - 14, 0, 14, 28, 5, { r: 2 }) + screws(P, [[x, y - 10.5], [x, y + 10.5]], 5, 1.4) + box(P, x - 4.5, y - 9, 5, 9, 18, 31, { r: 1.2, b: 0.6 }) + screws(P, [[x, y - 5], [x, y + 5]], 36, 1.3);
+    const rig = (y) => {
+      let g = box(P, -110, y - 16, 0, 220, 5, 4, { r: 1 }) + box(P, -110, y + 11, 0, 220, 5, 4, { r: 1 });
+      return g + D([-100, -50, 0, 50, 100].map((x) => k.iso([x, y + 13.5, 4], P)), { size: 0.7 });
+    };
+    const scale = (y) => {
+      const e = y + 19;
+      let g = S(k.slabOf({ x: -110, y: e, w: 220, d: 10, r: 1 }, 0, 0.9, P, 3), { tone: "mid" });
+      const t = k.topTicks(-85, 85, SC * 0.05, 5, e + 0.4, 0.9, [3, 5.5], P);
+      return g + L(t.minor, { tone: "lo" }) + L(t.major, { tone: "mid" }) + L(k.lineOnTop([0, e], [0, e + 8], 0.9, P), { tone: "hi" });
+    };
+    function cart(m, lit, name) {
+      let g = box(P, -13, -17, 4, 26, 7, 5, { r: 1, b: 0 }) + box(P, -13, 10, 4, 26, 7, 5, { r: 1, b: 0 });
+      g += S(k.slabOf({ x: -14, y: -17, w: 28, d: 34, r: 2.5 }, 9, 23, P, 4, 0.7), { tone: "hi", lit, inner: L(k.sideSeam({ x: -14, y: -17, w: 28, d: 34, r: 2.5 }, 14, P, 4), { tone: "faint" }) });
+      g += k.faceTextSvg(k.sideMatrix([-12, 17], 20, P, "left"), name, { size: 6.6, tone: "hi" });
+      g += screws(P, [[-10.5, -13], [10.5, -13], [-10.5, 13], [10.5, 13]], 32, 1.4);
+      const n = Math.max(1, Math.round(m / 0.05)), h = 2.2; let z = 32;
+      for (let i = 0; i < n; i++) { g += S(k.cylinder(0, 0, 9, z, h, P, 28), { tone: "hi", crease: "lo" }); z += h; }
+      g += can(P, 0, 0, z, 2.6, 3.4, { n: 16 }) + L(k.knurl(0, 0, 2.6, z, z + 3.4, 12, P), { tone: "lo" });
+      return g + box(P, -1.4, 17, 10, 2.8, 9, 3, { r: 0.6, b: 0, lit }) ;
+    }
+    const flags = (y, x0) => [-1, 1].map((q) => box(P, q * x0 * SC - 0.9, y + 25, 0.9, 1.8, 4, 9, { r: 0.4, b: 0, tone: "mid" })).join("");
+    const coil = (a, b, y, th) => { const c = k.coil(a, b, [y, ZR], 6.5, 9, "x", P, 14); return `<g class="wire" style="--w:${th}">` + L(c.back, { tone: "lo" }) + S(G.disc(0, b - a, 1.5, G.frameAlong([a, y, ZR], [1, 0, 0]), P), { tone: "mid", crease: "none" }) + L(c.front, { tone: "hi" }) + "</g>"; };
+        return {
+      dur: 11.5, SPEED: 0.5, STOP,
+      svg: wrap("Two identical rigs, one behind the other. In each, a cart runs on rails between two springs. The back rig moves as the Euler method computes, the front rig as the Verlet method computes. Short pegs on each scale mark the starting distance.", [s, ...[0, 1].flatMap((i) => [post(-122, Y[i]) + rig(Y[i]), layer("l" + i), layer("cart" + i), layer("r" + i), post(122, Y[i]), scale(Y[i]), layer("f" + i)])], "60 32 522 296"),
+      draw(root, v, o, t) {
+        const n = Math.min(o.n, Math.floor(Math.min(5, t * this.SPEED) / v.dt + 1e-6));
+        const th = (0.8 + v.k / 40).toFixed(2);
+        if (o._stop === undefined) o._stop = o.xe.findIndex((x) => Math.abs(x) >= STOP);
+        [o.xe, o.xv].forEach((xs, i) => {
+          const j = i === 0 && o._stop >= 0 ? Math.min(n, o._stop) : n;
+          const x = lim(xs[j], -STOP, STOP) * SC;
+          put(root, "cart" + i, cart(v.m, i === 0, i ? "Verlet" : "Euler")); put(root, "f" + i, flags(Y[i], v.x0));
+          put(root, "l" + i, coil(-117.5, x - 14, Y[i], th)); put(root, "r" + i, coil(x + 14, 117.5, Y[i], th));
+          shift(root, "cart" + i, P, [x, Y[i], 0]);
+        });
+        return n;
+      },
+    };
+  })();
+
+  return { track, shelf, water, tray, spring };
+})();
+
+// ---- strings.js
+// All interface text. Copy this object under another language key to translate the lesson.
+const T = {
+  en: {
+    ui: {
+      predict: "Predict first", yes: "Right.", no: "Not quite.", try: "Now try it on the machine.",
+      now: "Now", book: "At book values", changed: "Changed", inputs: "Change the inputs", reset: "Book values", play: "Play", pause: "Pause",
+      program: "The program, with your numbers in it", copy: "Copy code", copied: "Copied", copyFail: "Select the code and copy it by hand",
+      theory: "What you just saw", steps: "Worked through", check: "Check yourself", octave: "In GNU Octave",
+      start: "These are the book’s values. Move a control to see what follows.", same: "did not change", up: "up", down: "down", and: "and",
+    },
+    lessons: {
+      track: {
+        nav: "Assignment", title: "A stored value is not a live equation",
+        ref: "Chapter 1, Problem 10, page 17", cap: "Two carts on an air track",
+        problem: "Two carts meet head on and bounce with no loss of kinetic energy. Cart 1 has a mass of 5 kg and moves at 2 m/s. Cart 2 has a mass of 3 kg and moves at −4 m/s, which means to the left. Write a program that gives both final velocities.",
+        predict: { q: "The program has run. You then type m1 = 10 at the prompt and nothing else. What does v1f hold?", opts: ["The new final velocity", "The old value, −2.5", "Nothing, it is cleared"], ans: 1, why: "An assignment works out its right side once and stores the number. Changing m1 later does not reach back into v1f. Switch off “Run after every change” below and move m1 to see it." },
+        controls: { m1: "Mass of cart 1", m2: "Mass of cart 2", v1: "Starting velocity of cart 1", v2: "Starting velocity of cart 2" },
+        outs: { v1f: "Final velocity of cart 1", v2f: "Final velocity of cart 2", ke0: "Kinetic energy before", ke1: "Kinetic energy after" },
+        auto: "Run after every change", run: "Run the program",
+        stale: "You changed an input, but the program has not run. v1f and v2f still hold the old numbers.",
+        never: "With these velocities the carts never touch. The program prints final velocities all the same, because nothing in it checks. Problem 4 adds the tool for that: if.",
+        legend: "Round weights are cart 1, square weights cart 2, one plate per kilogram. On the deck, the low marker is the starting velocity and the tall red marker the final one. Each tick is 1 m/s, zero in the middle.",
+        theory: "The equals sign means <em>store</em>. MATLAB works out the right side with the values it has at that moment, then puts the result in the box named on the left. That is why <code>k = k + 1</code> is good code and bad algebra.",
+        noanswer: "The book gives these inputs as a test case but prints no answers. The momentum and energy check confirms them.",
+        sym: [["m1, m2", "mass of each cart, in kg"], ["v1i, v2i", "velocity before, in m/s, positive to the right"], ["v1f, v2f", "velocity after, in m/s"]],
+        check: { q: "a = 5; b = 7; c = a + b; a = 0; What is c?", opts: ["7", "12", "0"], ans: 1, why: "c was worked out while a was still 5, so it stored 12. The later a = 0 changes only a. The book makes the same point on page 8." },
+        octave: "This program runs unchanged. Octave also lets you write <code>k += 1</code>, <code>#</code> for comments and <code>printf</code>, but MATLAB rejects those, so leave them out of files you want to share.",
+      },
+      shelf: {
+        nav: "Arrays", title: "One line of code works on a whole list",
+        ref: "Chapter 2, Problem 20, pages 32 and 33", cap: "Four pallets, one carton per set sold",
+        problem: "A furniture store sells four kinds of bedroom set. The arrays hold what each kind costs the store, what it sells for and how many were sold in the quarter. Find the number of sets sold, the revenue and the profit.",
+        predict: { q: "Ns and Ps are both rows of four numbers. What does Ns*Ps give?", opts: ["Four products", "One total", "An error"], ans: 2, why: "A plain * asks for matrix multiplication, and a 1×4 cannot multiply a 1×4. The dot in .* asks for element by element. Try the three buttons under the figure." },
+        controls: { N: "Number sold", P: "Selling price", C: "Cost to the store" }, pick: "Bedroom set to change",
+        outs: { sold: "Sets sold", revenue: "Revenue", profit: "Profit" }, col: ["Set", "Ns", "Ps", "Cs", "Ns.*Ps", "Ns.*(Ps-Cs)"],
+        ops: "What each operator does with the numbers above",
+        legend: "Each thin carton is one set sold and its height is the price. The bar in front stands at the cost. Everything tinted above the bar is profit. Ticks on the mast are $100 apart.",
+        loss: "Set {i} costs more than it sells for, so its bar stands above the cartons and it takes away from the profit.",
+        theory: "The area of each block of cartons is number times price. <code>Ns.*Ps</code> finds all four areas in one step and <code>sum</code> adds them. Change one element and only its own product moves. The other three stay put.",
+        sym: [["Ns", "number sold of each set, a 1×4 array"], ["Ps, Cs", "price and cost of each set, in dollars"], [".*", "multiply matching elements"]],
+        check: { q: "Rental fees are F = [25 38 53 72] and days are D = [250 150 180 86] (Problem 21). Which gives the revenue?", opts: ["F*D", "sum(F.*D)", "sum(F)*sum(D)"], ans: 1, why: "Each fee has to meet its own number of days before adding. sum(F)*sum(D) charges every vehicle every fee, and F*D stops with a size error." },
+        octave: "Same code, same answers. The size error reads differently: Octave says <code>operator *: nonconformant arguments (op1 is 1x4, op2 is 1x4)</code>. It tells you both sizes, which is usually all you need.",
+      },
+      water: {
+        nav: "Matrices", title: "Hand the whole circuit to the backslash",
+        ref: "Chapter 4, Section 4.3, Figure 4.3, pages 70 to 72", cap: "Voltage drawn as height",
+        problem: "Two sources, 4 V and 6 V, feed a common node through R1 = 1 kΩ and R2 = 2 kΩ. R3 = 3 kΩ takes that node to ground. Find the node voltage v3 and the three currents. The book solves this as one matrix equation.",
+        predict: { q: "Source 2 stays at 6 V. You turn source 1 down to 1 V. Which way does I1 flow?", opts: ["Out of source 1, only weaker", "Into source 1", "It stops exactly at zero"], ans: 1, why: "Node 3 sits at about 2.2 V, above source 1, so current runs back into it and I1 comes out negative. Set Vs1 to 1 V and watch the beads turn round." },
+        controls: { Va: "Source 1", Vb: "Source 2", R1: "Resistor 1", R2: "Resistor 2", R3: "Resistor 3" },
+        outs: { v3: "Node 3 voltage", I1: "Current in R1, toward node 3", I2: "Current in R2, toward node 3", I3: "Current in R3, to ground" },
+        legend: "Height is voltage, a picture the book also uses. The top of each post is 12 V and the long ticks are 6 V apart. Beads move with the current, faster when it is larger. A narrower pipe is a larger resistance. Widths are not to scale.",
+        noanswer: "The book prints no numbers for this circuit. These were checked by running the program in Octave and by hand.",
+        back: "I1 or I2 is negative: node 3 sits higher than that source, so current runs back into it.",
+        theory: "Each row of A is one fact about the circuit: Ohm’s law for a resistor, or current in equals current out at node 3. The unknowns sit in the column u. <code>u = A\\b</code> finds the only set of values that makes every row true at once.",
+        sym: [["A", "coefficients, one row per equation"], ["u", "unknowns: v3, I1, I2, I3"], ["b", "known values, here the sources"]],
+        units: "Resistances are in kilohms and currents in milliamps here, which keeps the numbers short. The program uses ohms and amps. A shaded cell is the one you last changed.",
+        rows: ["Ohm’s law, R1", "Ohm’s law, R2", "Ohm’s law, R3", "Currents at node 3"],
+        check: { q: "You add a fourth resistor from node 3 to ground. What happens to the system?", opts: ["Same 4×4, new numbers", "It grows to 5×5", "Backslash no longer works"], ans: 1, why: "A new branch brings one new unknown, I4, and one new equation, its Ohm’s law. The current row at node 3 gains a −1 for it. The solving line does not change." },
+        octave: "Backslash behaves the same. To check a panel or a feeder network this way you only change A and b. One slip in the printed program: on page 71 the line that shows R2 prints the value of R3.",
+      },
+      tray: {
+        nav: "Loops and tests", title: "A loop, a test and a counter measure a circle",
+        ref: "Chapter 5, Problem 20, page 92", cap: "A dropper that picks random places",
+        problem: "A circle of radius R fits exactly inside a square of side 2R. Drop N points at random on the square and count how many land inside the circle. The share inside, times the area of the square, estimates the area of the circle.",
+        predict: { q: "You double R and keep the same random points. What happens to the share of points inside?", opts: ["It doubles", "It goes up four times", "It stays the same"], ans: 2, why: "The circle and its square grow together, so the share stays near π/4, about 0.785. The estimate still goes up four times, because the area of the square does." },
+        controls: { R: "Radius of the circle", N: "Number of points" },
+        outs: { nin: "Points inside", share: "Share inside", A: "Estimated area", true: "True area, πR²", err: "Size of the error" },
+        one: "Drop 1", empty: "Clear the tray", fresh: "New random points",
+        trace: "The last pass through the loop",
+        legend: "Green points passed the test x² + y² ≤ R², red ones failed. The tray shows the first 1,500 points. The count uses all of them.",
+        theory: "<code>for</code> repeats the block once per point. <code>if</code> lets the counter move only when the test is true. The loop never uses π. It comes out of the counting.",
+        sym: [["Nin", "counter, starts at 0"], ["N", "number of points dropped"], ["x, y", "one random place on the square"]],
+        home: { btn: "Start values", line: "The tray starts with 1,000 points and R = 1. Move a control to see what follows.", nocol: true },
+        chart: "Error of the estimate as N grows, both on log scales", guide: "typical error, shrinking as 1/√N",
+        check: { q: "Your estimate is typically off by 0.05 with 1,000 points. How many points for about 0.005?", opts: ["10,000", "100,000", "1,000,000"], ans: 1, why: "Error falls with the square root of N. Ten times better needs a hundred times the points." },
+        octave: "Loops are slow in Octave, so for large N use arrays: <code>Nin = sum(x.^2 + y.^2 &lt;= R^2)</code>. That is one line in place of the loop, and it runs ten million points in Octave without trouble. The program above holds both versions.",
+      },
+      spring: {
+        nav: "Time steps", title: "Small steps in time can invent energy",
+        ref: "Chapter 6, Section 6.3, equations 6.22 to 6.27, pages 109 to 111", cap: "The same cart, computed two ways",
+        problem: "A mass on a spring feels a force −kx that changes as it moves. The computer steps through time in slices of Δt. The Euler method uses only the force at the start of each slice. The Verlet method uses the force at both ends. Compare them over 5 seconds.",
+        predict: { q: "A real spring with no friction swings by the same amount forever. What does the Euler version do?", opts: ["Swings by the same amount", "Slowly dies away", "Swings wider and wider"], ans: 2, why: "Each step adds a little energy that is not there. Over 1,000 steps the swing grows from 0.1 m to almost 0.5 m, as the book’s Figure 6.3 shows." },
+        controls: { k: "Spring constant", m: "Mass", dt: "Time step", x0: "Starting distance" },
+        outs: { n: "Steps taken in 5 s", T: "Time for one swing", peakE: "Widest swing, Euler", peakV: "Widest swing, Verlet", rE: "Energy at 5 s ÷ start, Euler", rV: "Energy at 5 s ÷ start, Verlet" },
+        legend: "The back cart follows Euler, the front cart Verlet. The pegs on each scale mark the starting distance, and each long tick is 0.25 m. Shown at half speed. The book’s spring pulls to one point. Here two springs do the same job.",
+        stop: "Euler’s cart hits the end stop, 0.5 m out, at t = {t} s. After that its numbers mean nothing.",
+        home: { btn: "Figure 6.3 values", col: "At Fig. 6.3 values", line: "These values match the book’s Figure 6.3. Move a control to see what follows." },
+        inferred: "The book prints no k, m or Δt for Figure 6.3. These values were read off its curves: 0.4 s per swing, and a last swing near 0.45 m.",
+        theory: "The Euler swing grows by the factor √(1 + ω²Δt²/2) at every step, with ω² = k/m. Halve Δt and you take twice the steps, but each adds a quarter of the error, so the total halves. Verlet keeps the energy in bounds because it samples the force evenly.",
+        sym: [["Δt", "time step, deltat in the program"], ["ω", "√(k/m), how fast it swings"], ["vhalf", "velocity half way through the step"]],
+        chart: "Position against time",
+        check: { q: "Your Euler program gains too much energy. Which change helps most?", opts: ["A smaller Δt", "A stiffer spring", "A longer run"], ans: 0, why: "Growth depends on ωΔt. A smaller Δt cuts it, while a stiffer spring raises ω and makes it worse. Changing to Verlet is the better fix and costs one more force calculation per step." },
+        octave: "Runs as written, plots included. One slip in the printed book: <code>motion2DconstAccel</code> on pages 108 and 109 uses <code>deltat</code> without setting it. Add <code>deltat = t(2) - t(1);</code> after the <code>linspace</code> line.",
+      },
+    },
+  },
+};
+
+// ---- lessons.js
+// What each problem shows: controls, outputs, program text and worked steps.
+const L = T.en.lessons, U = T.en.ui;
+const f = (x, d = 3) => { if (!Number.isFinite(x)) return "–"; const s = Math.abs(x) >= 1e5 ? x.toExponential(2).replace("e+", " × 10^") : String(+x.toFixed(d)); return s.replace("-", "−"); };
+const usd = (x) => (x < 0 ? "−$" : "$") + Math.abs(Math.round(x)).toLocaleString("en-US");
+const num = (x) => x.toLocaleString("en-US");
+const ex = (x, d = 3) => (Math.abs(x) >= 1e5 ? `${(x / 10 ** Math.floor(Math.log10(Math.abs(x)))).toFixed(1)} × 10<sup>${Math.floor(Math.log10(Math.abs(x)))}</sup>` : f(x, d));
+const c = (key, sym, unit, min, max, step, show) => ({ key, sym, unit, min, max, step, show });
+const o = (key, sym, unit, show, ref) => ({ key, sym, unit, show, ref });
+const code = { // {{key|text}} marks a live value
+  track: (v) => `%% set parameters
+m1 = {{m1|${v.m1}}};      % mass of cart 1 (kg)
+m2 = {{m2|${v.m2}}};      % mass of cart 2 (kg)
+v1i = {{v1|${v.v1}}};     % initial velocity of cart 1 (m/s)
+v2i = {{v2|${v.v2}}};    % initial velocity of cart 2 (m/s)
+
+%% calculate final velocities
+v1f = (m1-m2)/(m1+m2)*v1i + 2*m2/(m1+m2)*v2i;
+v2f = 2*m1/(m1+m2)*v1i + (m2-m1)/(m1+m2)*v2i;
+
+%% display results
+disp(['v1f (m/s) = ', num2str(v1f)]);
+disp(['v2f (m/s) = ', num2str(v2f)]);`,
+  shelf: (v) => { const a = (q) => v[q].map((x, i) => (i === v.i ? `{{${q}|${x}}}` : x)).join(", "); return `%% set parameters
+Cs = [${a("C")}];   % cost of each set ($)
+Ps = [${a("P")}];   % selling price ($)
+Ns = [${a("N")}];       % number sold
+
+%% calculate
+totalSold = sum(Ns);
+revenue = sum(Ns.*Ps);
+profit  = sum(Ns.*(Ps-Cs));
+
+%% display results
+disp(['Sets sold  = ', num2str(totalSold)]);
+disp(['Revenue ($) = ', num2str(revenue)]);
+disp(['Profit ($)  = ', num2str(profit)]);`; },
+  water: (v) => `%% set parameters
+v1 = {{Va|${v.Va}}};      % source 1 (volts)
+v2 = {{Vb|${v.Vb}}};      % source 2 (volts)
+R1 = {{R1|${v.R1}e3}};    % ohms
+R2 = {{R2|${v.R2}e3}};
+R3 = {{R3|${v.R3}e3}};
+
+%% form matrix and solve A*u = b, u = [v3; I1; I2; I3]
+A = [ -1 -R1   0   0; ...
+      -1   0 -R2   0; ...
+       1   0   0 -R3; ...
+       0   1   1  -1 ];
+b = [-v1; -v2; 0; 0];
+u = A\\b;
+
+%% display results
+disp(['v3 (V)  = ', num2str(u(1))]);
+disp(['I1 (mA) = ', num2str(1000*u(2))]);
+disp(['I2 (mA) = ', num2str(1000*u(3))]);
+disp(['I3 (mA) = ', num2str(1000*u(4))]);`,
+  tray: (v) => `%% set parameters
+R = {{R|${v.R}}};         % radius of the circle
+N = {{N|${v.n}}};      % number of points
+
+%% loop version: one point at a time
+Nin = 0;
+for ip = 1:N
+    x = R*(2*rand-1);
+    y = R*(2*rand-1);
+    if x^2 + y^2 <= R^2
+        Nin = Nin + 1;
+    end
+end
+disp(['Area, loop   = ', num2str(Nin/N*4*R^2)]);
+
+%% array version: the same test on whole arrays
+x = R*(2*rand(1,N)-1);
+y = R*(2*rand(1,N)-1);
+Nin = sum(x.^2 + y.^2 <= R^2);
+disp(['Area, arrays = ', num2str(Nin/N*4*R^2)]);
+disp(['True area    = ', num2str(pi*R^2)]);`,
+  spring: (v) => `%% set parameters
+k = {{k|${v.k}}};          % spring constant (N/m)
+m = {{m|${v.m}}};         % mass (kg)
+x0 = {{x0|${v.x0}}};        % starting position (m)
+deltat = {{dt|${v.dt}}};  % time step (s)
+Tf = 5;          % final time (s)
+
+%% initialize
+Nt = round(Tf/deltat) + 1;
+t = (0:Nt-1)*deltat;
+xE = zeros(1,Nt);  vE = zeros(1,Nt);  xE(1) = x0;
+xV = zeros(1,Nt);  vV = zeros(1,Nt);  xV(1) = x0;
+
+%% march forward in time
+for it = 1:Nt-1
+    % Euler: only the force at the start of the step
+    vE(it+1) = vE(it) + (-k*xE(it)/m)*deltat;
+    xE(it+1) = xE(it) + 0.5*(vE(it+1)+vE(it))*deltat;
+    % Verlet: half a step, move, new force, second half
+    vhalf = vV(it) + (-k*xV(it)/m)*deltat/2;
+    xV(it+1) = xV(it) + vhalf*deltat;
+    vV(it+1) = vhalf + (-k*xV(it+1)/m)*deltat/2;
+end
+
+%% plot results
+subplot(2,1,1); plot(t, xE); ylabel('x (m)'); title('Euler method');
+subplot(2,1,2); plot(t, xV); ylabel('x (m)'); xlabel('t (s)');
+title('Verlet method');`,
+};
+const mm = (x) => f(x, 4);
+const LESSONS = [
+  { id: "track", run: M.collide, book: { m1: 5, m2: 3, v1: 2, v2: -4 }, anim: true,
+    controls: [c("m1", "m1", "kg", 1, 10, 0.5), c("m2", "m2", "kg", 1, 10, 0.5), c("v1", "v1i", "m/s", -5, 5, 0.5), c("v2", "v2i", "m/s", -5, 5, 0.5)],
+    outs: [o("v1f", "v1f", "m/s", f), o("v2f", "v2f", "m/s", f), o("ke0", "KEi", "J", f), o("ke1", "KEf", "J", f)],
+    steps: (v, r) => [
+      `v1f = (${f(v.m1)} − ${f(v.m2)})/${f(v.m1 + v.m2)} × (${f(v.v1)}) + 2 × ${f(v.m2)}/${f(v.m1 + v.m2)} × (${f(v.v2)}) = <b>${f(r.v1f)} m/s</b>`,
+      `v2f = 2 × ${f(v.m1)}/${f(v.m1 + v.m2)} × (${f(v.v1)}) + (${f(v.m2)} − ${f(v.m1)})/${f(v.m1 + v.m2)} × (${f(v.v2)}) = <b>${f(r.v2f)} m/s</b>`,
+      `Check: momentum ${f(r.p0)} before, ${f(r.p1)} kg·m/s after. Kinetic energy ${f(r.ke0)} before, ${f(r.ke1)} J after.`] },
+  { id: "shelf", run: M.sales, book: { N: [35, 25, 20, 10], P: [398, 598, 798, 998], C: [199, 268, 500, 670], i: 0 },
+    controls: [c("N", "Ns", "sets", 0, 60, 1), c("P", "Ps", "$", 0, 1000, 1), c("C", "Cs", "$", 0, 1000, 1)],
+    outs: [o("sold", "totalSold", "", num), o("revenue", "revenue", "", usd), o("profit", "profit", "", usd)],
+    steps: (v, r) => [
+      `Ns.*Ps = [${r.rev.map((x) => num(x)).join(", ")}]`, `revenue = ${r.rev.map(num).join(" + ")} = <b>${usd(r.revenue)}</b>`,
+      `Ps − Cs = [${v.P.map((p, i) => f(p - v.C[i])).join(", ")}]`, `profit = ${r.prof.map((x) => f(x)).join(" + ").replaceAll("+ −", "− ")} = <b>${usd(r.profit)}</b>`] },
+  { id: "water", run: M.circuit, book: { Va: 4, Vb: 6, R1: 1, R2: 2, R3: 3 }, anim: true,
+    controls: [c("Va", "v1", "V", 0, 12, 0.5), c("Vb", "v2", "V", 0, 12, 0.5), c("R1", "R1", "kΩ", 0.5, 10, 0.5), c("R2", "R2", "kΩ", 0.5, 10, 0.5), c("R3", "R3", "kΩ", 0.5, 10, 0.5)],
+    outs: [o("v3", "v3", "V", f), o("I1", "I1", "mA", f), o("I2", "I2", "mA", f), o("I3", "I3", "mA", f)],
+    steps: (v, r) => [
+      `Row 1: I1 = (${f(v.Va)} − ${f(r.v3)}) V ÷ ${f(v.R1)} kΩ = <b>${f(r.I1)} mA</b>`, `Row 2: I2 = (${f(v.Vb)} − ${f(r.v3)}) V ÷ ${f(v.R2)} kΩ = <b>${f(r.I2)} mA</b>`,
+      `Row 3: I3 = ${f(r.v3)} V ÷ ${f(v.R3)} kΩ = <b>${f(r.I3)} mA</b>`, `Row 4: ${f(r.I1)} + (${f(r.I2)}) − ${f(r.I3)} = ${f(r.I1 + r.I2 - r.I3)}, so what flows in flows out.`] },
+  { id: "tray", book: { R: 1, n: 1000, seed: 1 },
+    run: (v) => { const KEEP = 1500; const w = shower(v.seed); const m = w.marks.find((q) => q.n === v.n); const nin = v.n === 0 ? 0 : m ? m.nin : w.pts[v.n - 1][3]; const A = M.area(nin, v.n, v.R), tr = Math.PI * v.R * v.R; return { pts: w.pts, marks: w.marks, shown: Math.min(v.n, KEEP), last: v.n ? w.pts[Math.min(v.n, KEEP) - 1][2] : false, nin, share: v.n ? nin / v.n : NaN, A, true: tr, err: Math.abs(A - tr) }; },
+    controls: [c("R", "R", "", 1, 5, 0.5), { key: "N", sym: "N", unit: "", min: 1, max: 6, step: 1, show: (x) => num(10 ** x) }],
+    outs: [o("nin", "Nin", "", (x) => num(x)), o("share", "Nin/N", "", (x) => f(x, 4)), o("A", "A", "", mm), o("true", "pi*R^2", "", mm), o("err", "the error", "", mm)],
+    steps: (v, r) => (v.n ? [`Side of the square: 2R = ${f(2 * v.R)}, so its area is ${f(4 * v.R * v.R)}`, `Share inside: ${num(r.nin)} ÷ ${num(v.n)} = ${f(r.share, 4)}`, `A = ${f(r.share, 4)} × ${f(4 * v.R * v.R)} = <b>${mm(r.A)}</b>`, `True area: π × ${f(v.R)}² = ${mm(r.true)}, so the estimate is off by ${mm(r.err)}`] : ["The tray is empty. Drop a point to start the count."]) },
+  { id: "spring", run: M.spring, book: { k: 25, m: 0.1, dt: 0.005, x0: 0.1 }, anim: true,
+    controls: [c("k", "k", "N/m", 5, 50, 1), c("m", "m", "kg", 0.05, 0.5, 0.05), c("dt", "deltat", "s", 0.001, 0.02, 0.001), c("x0", "x0", "m", 0.02, 0.2, 0.02)],
+    outs: [o("n", "Nt−1", "", num), o("T", "T", "s", f), o("peakE", "max|xE|", "m", ex), o("peakV", "max|xV|", "m", f), o("rE", "Euler energy", "", ex), { ...o("rV", "Verlet energy", "", f), tol: 0.05 }],
+    steps: (v, r) => [`ω = √(${f(v.k)}/${f(v.m)}) = ${f(Math.sqrt(v.k / v.m), 2)} rad/s, so one swing takes 2π/ω = ${f(r.T)} s`, `Growth per Euler step: √(1 + ${f(v.k / v.m, 1)} × ${f(v.dt)}²/2) = ${f(r.growth, 6)}`, `After ${num(r.n)} steps: ${f(r.growth, 6)}<sup>${r.n}</sup> × ${f(v.x0)} m = about <b>${ex(r.growth ** r.n * v.x0)} m</b>`, `Verlet’s widest swing over the same time: <b>${f(r.peakV)} m</b>`] },
+];
+const showers = new Map();
+function shower(seed) { if (!showers.has(seed)) { showers.clear(); showers.set(seed, M.shower(seed, 1e6, 1500)); } return showers.get(seed); }
+
+// ---- ui.js
+// Wires controls, figures and text together. Models live in models.js, drawings in figs.js.
+const $ = (s, r = document) => r.querySelector(s);
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const mark = (s) => s.replace(/\{\{(\w+)\|([^}]*)\}\}/g, '<mark data-m="$1">$2</mark>');
+const plain = (s) => s.replace(/\{\{\w+\|([^}]*)\}\}/g, "$1");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const sub = (s) => s.replace(/^([A-Za-z]+?)([0-9][a-z]?)$/, "$1<sub>$2</sub>");
+
+function quizHtml(id, kind, q) {
+  return `<div class="quiz ${kind}" data-ans="${q.ans}"><h3>${kind === "predict" ? U.predict : U.check}</h3><p>${q.q}</p><div class="opts">${q.opts.map((t, i) => `<button type="button" data-i="${i}">${t}</button>`).join("")}</div><p class="why" role="status"></p></div>`;
+}
+const valOf = (l, s, ct) => (l.id === "shelf" ? s.v[ct.key][s.v.i] : l.id === "tray" && ct.key === "N" ? Math.max(1, Math.round(Math.log10(Math.max(10, s.v.n)))) : s.v[ct.key]);
+const bookOf = (l, ct) => (l.id === "shelf" ? (s) => l.book[ct.key][s.v.i] : l.id === "tray" && ct.key === "N" ? () => 3 : () => l.book[ct.key]);
+const showOf = (ct, x) => (ct.show ? ct.show(x) : `${ct.unit === "$" ? "$" : ""}${f(x)}${ct.unit && ct.unit !== "$" ? " " + ct.unit : ""}`);
+
+function sectionHtml(l, i) {
+  const t = L[l.id];
+  const ctl = l.controls.map((ct) => `<div class="ctl"><label for="${l.id}-${ct.key}"><span>${t.controls[ct.key]}</span> <code>${ct.sym}</code></label><output for="${l.id}-${ct.key}" id="${l.id}-${ct.key}-o"></output><input type="range" id="${l.id}-${ct.key}" min="${ct.min}" max="${ct.max}" step="${ct.step}"></div>`).join("");
+  const pick = l.id === "shelf" ? `<fieldset class="pick"><legend>${t.pick}</legend>${[0, 1, 2, 3].map((n) => `<label><input type="radio" name="set" value="${n}" id="shelf-set-${n}"><span>${n + 1}</span></label>`).join("")}</fieldset>` : "";
+  const extra = {
+    track: `<div class="row"><label class="sw"><input type="checkbox" id="track-auto" checked> ${t.auto}</label><button type="button" id="track-run" hidden>${t.run}</button></div>`,
+    tray: `<div class="row"><button type="button" id="tray-one">${t.one}</button><button type="button" id="tray-empty">${t.empty}</button><button type="button" id="tray-fresh">${t.fresh}</button></div>`,
+  }[l.id] || "";
+  const wide = {
+    shelf: `<div class="wide"><div class="scroll"><table id="shelf-table"></table></div><div id="shelf-ops"><h3>${t.ops}</h3><div class="opts"><button type="button" data-op="0" aria-pressed="true">Ns.*Ps</button><button type="button" data-op="1" aria-pressed="false">Ns*Ps'</button><button type="button" data-op="2" aria-pressed="false">Ns*Ps</button></div><pre class="out" id="shelf-op" role="status"></pre></div></div>`,
+    water: `<div class="wide mx"><div class="scroll"><div class="mat" id="water-mat"></div></div><p class="small">${t.units}</p></div>`,
+    tray: `<div class="wide"><div><h3>${t.trace}</h3><pre class="trace" id="tray-trace"></pre></div><div><h3>${t.chart}</h3><div class="chart" id="tray-chart"></div></div></div>`,
+    spring: `<div class="wide one"><div><h3>${t.chart}</h3><div class="chart" id="spring-chart"></div></div></div>`,
+  }[l.id] || "";
+  return `<section id="${l.id}" aria-labelledby="${l.id}-h"><div class="in">
+<h2 id="${l.id}-h">${t.title}</h2><p class="ref">${t.ref}</p>
+<div class="lead"><p>${t.problem}</p>${quizHtml(l.id, "predict", t.predict)}</div>
+<div class="bench"><figure><div class="plate iso"><div class="ptop"><span>${t.cap}</span>${l.anim ? `<button type="button" class="play" id="${l.id}-play">${U.pause}</button>` : ""}</div><div class="stage">${FIG[l.id].svg}</div><p class="read" id="${l.id}-read"></p></div><figcaption>${t.legend}</figcaption></figure>
+<div class="side"><div class="shead"><h3>${U.inputs}</h3><button type="button" id="${l.id}-reset">${t.home?.btn ?? U.reset}</button></div>${pick}${ctl}${extra}<table class="outs"><thead><tr><th></th><th>${U.now}</th>${t.home?.nocol ? "" : `<th>${t.home?.col ?? U.book}</th>`}</tr></thead><tbody></tbody></table></div></div>
+<p class="cause" id="${l.id}-cause" aria-live="polite"></p>${wide}
+<div class="pair"><div class="code"><div class="chead"><h3>${U.program}</h3><button type="button" id="${l.id}-copy">${U.copy}</button></div><pre tabindex="0"><code></code></pre></div>
+<div class="theory"><h3>${U.theory}</h3><p>${t.theory}</p><dl>${t.sym.map(([a, b]) => `<dt><code>${a}</code></dt><dd>${b}</dd>`).join("")}</dl><h3>${U.steps}</h3><ol class="steps"></ol>${t.noanswer || t.inferred ? `<p class="small">${t.noanswer || t.inferred}</p>` : ""}</div></div>
+<div class="pair last">${quizHtml(l.id, "check", t.check)}<div class="oct"><h3>${U.octave}</h3><p>${t.octave}</p></div></div>
+</div></section>`;
+}
+
+const S = {};
+function hero() { const h = $("#hero"), w = shower(1); h.innerHTML = FIG.tray.svg; FIG.tray.head = [0.45, -0.35, 0.55]; FIG.tray.draw(h, { R: 5, seed: 1 }, { pts: w.pts, shown: 700, last: true }); }
+function boot(saved) {
+  hero();
+  $("#lessons").innerHTML = LESSONS.map(sectionHtml).join("");
+  for (const l of LESSONS) {
+    const s = (S[l.id] = { l, v: clone(l.book), r: null, base: null, last: null, t: still.matches ? (l.id === "track" ? 3 : 0) : 0, on: !still.matches, seen: false, root: $("#" + l.id), op: 0, auto: true });
+    if (saved?.[l.id]) Object.assign(s.v, saved[l.id]);
+    s.r = l.run(s.v); s.bk = l.run(l.book);
+    for (const ct of l.controls) {
+      const el = $(`#${l.id}-${ct.key}`);
+      el.addEventListener("input", () => change(s, ct, +el.value));
+    }
+    $(`#${l.id}-reset`).addEventListener("click", () => { const seed = s.v.seed, i = s.v.i; s.v = clone(l.book); if (i !== undefined) s.v.i = i; if (seed) s.v.seed = seed; s.last = s.base = null; s.r = l.run(s.v); s.t = still.matches ? s.t : 0; render(s, home(s)); });
+    $(`#${l.id}-copy`).addEventListener("click", async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(plain(code[l.id](s.v))); b.textContent = U.copied; } catch { b.textContent = U.copyFail; } setTimeout(() => (b.textContent = U.copy), 2200); });
+    const play = $(`#${l.id}-play`);
+    if (play) { play.textContent = s.on ? U.pause : U.play; play.addEventListener("click", () => { s.on = !s.on; play.textContent = s.on ? U.pause : U.play; kick(); }); }
+    render(s, home(s));
+    new IntersectionObserver((en) => { s.seen = en[en.length - 1].isIntersecting; kick(); }, { rootMargin: "80px 0px" }).observe($(".plate", s.root));
+  }
+  document.querySelectorAll(".quiz").forEach((q) => q.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const id = q.closest("section").id, kind = q.classList.contains("predict") ? "predict" : "check", d = L[id][kind], ok = +b.dataset.i === d.ans;
+    q.querySelectorAll("button").forEach((x) => { x.setAttribute("aria-pressed", x === b); x.classList.toggle("right", +x.dataset.i === d.ans); x.classList.toggle("wrong", x === b && !ok); });
+    $(".why", q).innerHTML = `<b>${ok ? U.yes : U.no}</b> ${esc(d.why)}`;
+  }));
+  // problem 1: run on demand
+  const a = S.track, auto = $("#track-auto"), run = $("#track-run");
+  auto.addEventListener("change", () => { a.auto = auto.checked; run.hidden = auto.checked; if (a.auto) runNow(a); });
+  run.addEventListener("click", () => runNow(a));
+  // problem 2: which set, which operator
+  document.querySelectorAll('[name="set"]').forEach((r) => r.addEventListener("change", () => { S.shelf.v.i = +r.value; S.shelf.last = S.shelf.base = null; render(S.shelf, `The sliders now change element ${r.value} of each array.`); }));
+  document.querySelectorAll("[data-op]").forEach((b) => b.addEventListener("click", () => { S.shelf.op = +b.dataset.op; document.querySelectorAll("[data-op]").forEach((x) => x.setAttribute("aria-pressed", x === b)); extras.shelf(S.shelf); }));
+  // problem 4: one point at a time
+  const y = S.tray, setN = (n) => { y.v.n = n; y.last = y.base = null; y.r = y.l.run(y.v); };
+  $("#tray-one").addEventListener("click", () => { setN(Math.min(1500, y.v.n + 1)); y.fall = still.matches ? 1 : 0; render(y, dropLine(y)); kick(); });
+  $("#tray-empty").addEventListener("click", () => { setN(0); render(y, dropLine(y)); });
+  $("#tray-fresh").addEventListener("click", () => { y.v.seed = (y.v.seed * 7919 + 13) % 1000003; const old = y.r; y.r = y.l.run(y.v); y.last = null; render(y, `New points, same N. The estimate moved from ${mm(old.A)} to ${mm(y.r.A)}.`); });
+  addEventListener("resize", () => { extras.tray(S.tray); extras.spring(S.spring); });
+}
+const dropLine = (s) => (s.v.n ? `Point ${num(s.v.n)} landed ${s.r.last ? "inside, so Nin went up by 1" : "outside, so Nin did not change"}. The estimate is now ${mm(s.r.A)}.` : "The tray is empty and Nin is 0.");
+
+function change(s, ct, x) {
+  const l = s.l;
+  if (s.last !== ct.key) { s.base = { v: clone(s.v), r: s.r, x: valOf(l, s, ct) }; s.last = ct.key; }
+  if (l.id === "shelf") s.v[ct.key][s.v.i] = x; else if (l.id === "tray" && ct.key === "N") s.v.n = 10 ** x; else s.v[ct.key] = x;
+  if (l.id === "track" && !s.auto) { render(s, L.track.stale, true); return; }
+  s.r = l.run(s.v);
+  if (l.id === "spring") s.t = still.matches ? s.t : 0;
+  render(s, causeLine(s, ct));
+}
+function runNow(s) { s.r = s.l.run(s.v); s.t = still.matches ? 3 : 0; render(s, s.last ? causeLine(s, s.l.controls.find((x) => x.key === s.last)) : home(s)); }
+const home = (s) => L[s.l.id].home?.line ?? U.start;
+const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + ` ${U.and} ` + a[a.length - 1]);
+const dir = (a, b, tol = 1e-9) => (Number.isNaN(a) || Number.isNaN(b) || Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)) ? 0 : b > a ? 1 : -1);
+function causeLine(s, ct) {
+  const d = dir(s.base.x, valOf(s.l, s, ct));
+  if (!d) return `${ct.sym} is back where it was.`;
+  const up = [], down = [], same = [];
+  for (const q of s.l.outs) { const e = dir(s.base.r[q.key], s.r[q.key], q.tol); (e > 0 ? up : e < 0 ? down : same).push(q.sym); }
+  const name = ct.sym + (s.l.id === "shelf" ? `(${s.v.i + 1})` : "");
+  const parts = []; if (up.length) parts.push(`${join(up)} ${U.up}`); if (down.length) parts.push(`${join(down)} ${U.down}`);
+  let out = `${name} ${d > 0 ? U.up : U.down}: ${parts.length ? parts.join(", ") + "." : ""}`;
+  if (same.length) out += ` ${join(same)} ${U.same}.`;
+  if (s.l.id === "track" && s.r.meet) out += " KEi still equals KEf.";
+  return out;
+}
+
+function render(s, line, stale) {
+  const { l, v, r } = s, t = L[l.id];
+  for (const ct of l.controls) {
+    const el = $(`#${l.id}-${ct.key}`), x = valOf(l, s, ct), out = $(`#${l.id}-${ct.key}-o`);
+    el.value = x; const txt = l.id === "tray" && ct.key === "N" ? num(v.n) : showOf(ct, x);
+    out.textContent = txt; el.setAttribute("aria-valuetext", txt);
+    el.style.setProperty("--p", (100 * (x - ct.min)) / (ct.max - ct.min) + "%");
+    el.style.setProperty("--b", (bookOf(l, ct)(s) - ct.min) / (ct.max - ct.min));
+  }
+  $(".outs tbody", s.root).innerHTML = l.outs.map((q) => { const d = s.base ? dir(s.base.r[q.key], r[q.key], q.tol) : 0; return `<tr><th scope="row">${t.outs[q.key]}</th><td class="${stale ? "old" : ""}">${d && !stale ? `<i class="ar" aria-hidden="true">${d > 0 ? "▲" : "▼"}</i>` : ""}${q.show(r[q.key])} <span>${q.unit}</span></td>${t.home?.nocol ? "" : `<td>${q.show(s.bk[q.key])}</td>`}</tr>`; }).join("");
+  if (line !== undefined) s.line = line;
+  let extra = "";
+  if (l.id === "track" && !r.meet && !stale) extra = t.never;
+  if (l.id === "water" && (r.I1 < 0 || r.I2 < 0)) extra = t.back;
+  if (l.id === "shelf") { const k1 = v.C.findIndex((q, i) => q > v.P[i]); if (k1 >= 0) extra = t.loss.replace("{i}", k1 + 1); }
+  if (l.id === "spring") { const j = r.xe.findIndex((q) => Math.abs(q) >= FIG.spring.STOP); if (j >= 0) extra = t.stop.replace("{t}", f(r.t[j], 2)); }
+  $(`#${l.id}-cause`).innerHTML = `${esc(s.line || "")}${extra ? ` <b>${esc(extra)}</b>` : ""}`;
+  $(".code code", s.root).innerHTML = mark(esc(code[l.id](v)));
+  s.root.querySelectorAll("mark").forEach((q) => q.classList.toggle("hot", q.dataset.m === s.last));
+  $(".steps", s.root).innerHTML = (stale ? [L.track.stale] : l.steps(v, r)).map((x) => `<li>${x}</li>`).join("");
+  extras[l.id]?.(s);
+  paint(s);
+  self.claude?.hot?.snapshot?.(() => Object.fromEntries(Object.entries(S).map(([k1, q]) => [k1, q.v])));
+}
+
+const extras = {
+  shelf(s) {
+    const { v, r } = s, t = L.shelf;
+    document.querySelectorAll('[name="set"]').forEach((q) => (q.checked = +q.value === v.i));
+    $("#shelf-table").innerHTML = `<thead><tr>${t.col.map((q) => `<th>${q}</th>`).join("")}</tr></thead><tbody>${v.N.map((n, i) => `<tr class="${i === v.i ? "sel" : ""}"><th scope="row" class="name">${i + 1}</th><td>${n}</td><td>${num(v.P[i])}</td><td>${num(v.C[i])}</td><td>${num(r.rev[i])}</td><td>${f(r.prof[i]).replace(/\B(?=(\d{3})+$)/g, ",")}</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row" class="name">sum</th><td>${r.sold}</td><td></td><td></td><td>${num(r.revenue)}</td><td>${num(r.profit).replace("-", "−")}</td></tr></tfoot>`;
+    $("#shelf-op").textContent = [`>> Ns.*Ps\nans =\n   ${r.rev.join("   ")}\n\nFour products, one for each set.`, `>> Ns*Ps'\nans = ${r.revenue}\n\nThe ' turns Ps on its side. Row times column\nmultiplies and adds in one go: the revenue.`, `>> Ns*Ps\nerror: operator *: nonconformant arguments\n(op1 is 1x4, op2 is 1x4)\n\nTwo rows do not fit together. This is\nOctave's wording. MATLAB also stops here.`][s.op];
+  },
+  water(s) {
+    const { v, r } = s, hot = s.last, cell = (x, key) => `<td class="${key && key === hot ? "hot" : ""} ${x === 0 ? "z" : ""}">${f(x)}</td>`;
+    const keys = [[, "R1"], [, , "R2"], [, , , "R3"], []], bk = ["Va", "Vb"];
+    $("#water-mat").innerHTML = `<table><thead><tr><th></th><th>v3</th><th>I1</th><th>I2</th><th>I3</th></tr></thead><tbody>${r.A.map((row, i) => `<tr><th scope="row">${L.water.rows[i]}</th>${row.map((x, j) => cell(x, keys[i][j])).join("")}</tr>`).join("")}</tbody></table><span class="op">×</span><table><thead><tr><th>u</th></tr></thead><tbody>${[r.v3, r.I1, r.I2, r.I3].map((x) => `<tr><td class="u">${f(x)}</td></tr>`).join("")}</tbody></table><span class="op">=</span><table><thead><tr><th>b</th></tr></thead><tbody>${r.b.map((x, i) => `<tr>${cell(x, bk[i])}</tr>`).join("")}</tbody></table>`;
+  },
+  tray(s) {
+    const { v, r } = s, i = Math.min(v.n, 1500), q = r.pts[i - 1];
+    $("#tray-one").disabled = v.n >= 1500;
+    if (!v.n) $("#tray-trace").textContent = "ip has no value yet\nNin = 0";
+    else { const x = q[0] * v.R, y = q[1] * v.R, d = x * x + y * y; $("#tray-trace").innerHTML = `ip = ${i}${v.n > 1500 ? "   (last point drawn)" : ""}\nx = ${f(x, 3)}\ny = ${f(y, 3)}\nx^2 + y^2 = ${f(d, 3)}\n${f(d, 3)} &lt;= ${f(v.R * v.R)}  is <b class="${q[2] ? "tin" : "tout"}">${q[2] ? "true" : "false"}</b>\n${q[2] ? "so Nin = Nin + 1 runs" : "so Nin = Nin + 1 is skipped"}\nNin = ${q[3]}`; }
+    const box = $("#tray-chart"), W = Math.max(280, box.clientWidth), H = 230, x0 = 58, x1 = W - 14, y0 = 14, y1 = H - 40, lo = -5, hi = 2;
+    const X = (e) => x0 + ((e - 1) / 5) * (x1 - x0), Y = (e) => y1 - ((Math.min(hi, Math.max(lo, e)) - lo) / (hi - lo)) * (y1 - y0);
+    const typ = (n) => Math.log10((1.642 * v.R * v.R) / Math.sqrt(n));
+    const lab = { "-4": "0.0001", "-2": "0.01", 0: "1", 2: "100" };
+    let g = Object.entries(lab).map(([e, t]) => `<path class="grid" d="M${x0} ${Y(+e)}H${x1}"/><text x="${x0 - 8}" y="${Y(+e) + 4}" text-anchor="end">${t}</text>`).join("");
+    g += [1, 2, 3, 4, 5, 6].map((e) => `<text x="${X(e)}" y="${y1 + 18}" text-anchor="${e === 6 ? "end" : "middle"}">${["10", "100", "1,000", "10⁴", "10⁵", "10⁶"][e - 1]}</text>`).join("");
+    g += `<text x="${(x0 + x1) / 2}" y="${H - 4}" text-anchor="middle">N</text><path class="guide" d="M${X(1)} ${Y(typ(10))}L${X(6)} ${Y(typ(1e6))}"/><text class="gl" x="${x1}" y="${y0 + 20}" text-anchor="end">${L.tray.guide}</text>`;
+    g += r.marks.map((m) => { const e = Math.log10(m.n), er = Math.log10(Math.max(1e-9, Math.abs(M.area(m.nin, m.n, v.R) - r.true))); return `<circle class="${m.n === v.n ? "on" : ""}" cx="${X(e)}" cy="${Y(er)}" r="${m.n === v.n ? 6.5 : 4.5}"/>`; }).join("");
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${L.tray.chart}. ${r.marks.map((m) => `${num(m.n)} points: ${mm(Math.abs(M.area(m.nin, m.n, v.R) - r.true))}`).join("; ")}">${g}</svg>`;
+  },
+  spring(s) {
+    const { r, v } = s, box = $("#spring-chart"), W = Math.max(280, box.clientWidth), h = 118, gap = 34, x0 = 52, x1 = W - 10, H = 2 * h + gap + 34;
+    const X = (t) => x0 + (t / 5) * (x1 - x0), every = Math.max(1, Math.floor(r.n / 1400));
+    const top = Math.min(0.5, Math.max(0.1, Math.ceil(r.peakE * 10) / 10)), pan = (ys, y, m, cls, name) => {
+      const Y = (q) => y + h / 2 - (q / m) * (h / 2 - 4); let d = "", out = false;
+      for (let i = 0; i <= r.n && !out; i += every) { if (Math.abs(ys[i]) > m * 1.0001) out = true; const q = Math.max(-m, Math.min(m, ys[i])); d += `${i ? "L" : "M"}${X(r.t[i]).toFixed(1)} ${Y(q).toFixed(1)}`; }
+      const amp = `M${x0} ${Y(v.x0)}H${x1}M${x0} ${Y(-v.x0)}H${x1}`;
+      return `<path class="grid" d="M${x0} ${Y(m)}H${x1}M${x0} ${Y(0)}H${x1}M${x0} ${Y(-m)}H${x1}"/><path class="guide" d="${amp}"/><path class="${cls}" d="${d}"/>${[m, 0, -m].map((q) => `<text x="${x0 - 8}" y="${Y(q) + 4}" text-anchor="end">${f(q, 2)}</text>`).join("")}<text class="nm" x="${x0}" y="${y - 5}">${name}</text>`;
+    };
+    const mv = Math.ceil(Math.max(r.peakV, v.x0) * 10 - 0.05) / 10;
+    s.X = X;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Euler reaches ${ex(r.peakE)} m, Verlet stays within ${f(r.peakV)} m.">${pan(r.xe, 18, top, "eu", "Euler, x in m")}${pan(r.xv, 18 + h + gap, mv, "ve", "Verlet, x in m")}${[0, 1, 2, 3, 4, 5].map((t) => `<text x="${X(t)}" y="${H - 2}" text-anchor="${t === 5 ? "end" : "middle"}">${t}${t === 5 ? " s" : ""}</text>`).join("")}<path class="cur" id="spring-cur" d="M${x0} 18V${18 + 2 * h + gap}"/></svg>`;
+  },
+};
+
+function paint(s) {
+  const { l, v, r } = s, F = FIG[l.id], read = $(`#${l.id}-read`);
+  let line = "";
+  if (l.id === "track") { F.draw(s.root, v, r, s.t); const p = F.phase(s.t, r); line = p === "before" ? `before: ${f(v.v1)} and ${f(v.v2)} m/s` : p === "after" ? `after: ${f(r.v1f)} and ${f(r.v2f)} m/s` : p; }
+  if (l.id === "shelf") { F.draw(s.root, v); line = `set ${v.i + 1}: ${v.N[v.i]} × $${num(v.P[v.i])} = $${num(r.rev[v.i])}`; }
+  if (l.id === "water") { F.draw(s.root, v, r, s.t); line = `v3 = ${f(r.v3)} V`; }
+  if (l.id === "tray") { const q = r.shown ? r.pts[r.shown - 1] : [0, 0]; F.head = [q[0], q[1], s.fall ?? 1]; F.draw(s.root, v, r); line = `${num(r.nin)} of ${num(v.n)} inside`; }
+  if (l.id === "spring") { const n = F.draw(s.root, v, r, s.t); line = `t = ${(n * v.dt).toFixed(2)} s, step ${num(n)}`; $("#spring-cur")?.setAttribute("transform", `translate(${(s.X(n * v.dt) - 52).toFixed(1)} 0)`); }
+  if (read.textContent !== line) read.textContent = line;
+}
+let raf = 0, prev = 0;
+const busy = (s) => s.seen && ((s.l.anim && s.on) || (s.l.id === "tray" && s.fall < 1));
+function tick(now) {
+  const dt = prev ? Math.min((now - prev) / 1000, 1 / 30) : 1 / 60; prev = now;
+  let any = false;
+  for (const s of Object.values(S)) if (busy(s)) {
+    any = true;
+    if (s.l.id === "tray") s.fall = Math.min(1, s.fall + dt / 0.35); else { s.t += dt; if (s.t > (FIG[s.l.id].dur ?? 1e9)) s.t = 0; }
+    paint(s);
+  }
+  raf = any ? requestAnimationFrame(tick) : 0;
+}
+const kick = () => { if (!raf) { prev = 0; raf = requestAnimationFrame(tick); } };
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#" + b.dataset.copy).textContent); b.textContent = U.copied; } catch { b.textContent = U.copyFail; } setTimeout(() => (b.textContent = U.copy), 2200); }));
+const hot = self.claude?.hot;
+hot?.ready ? hot.ready((d) => boot(d)) : boot(hot?.data);
+
+}</script></body></html>

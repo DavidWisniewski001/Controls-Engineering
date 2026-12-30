@@ -5,6 +5,7 @@ Interactive lessons on control engineering. Each lesson has its own folder and o
 | Lesson | Open | Covers |
 |---|---|---|
 | [Control engineering, one problem at a time](matlab-for-control-engineers/) | `matlab-for-control-engineers/index.html` | Ten problems across all seven chapters of Ogata's *MATLAB for Control Engineers* |
+| [Learn to program with MATLAB and GNU Octave](learn-to-program-with-matlab/) | `learn-to-program-with-matlab/index.html` | Five problems from Chapters 1, 2, 4, 5 and 6 of Lent's *Learning to Program with MATLAB*, with a guide to using Octave |
 
 ## Adding a lesson
 
