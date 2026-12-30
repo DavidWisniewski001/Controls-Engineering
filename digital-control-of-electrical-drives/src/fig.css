@@ -1,0 +1,11 @@
+.bore,.slot{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:.6px}
+.sector{fill:var(--anatomy-paper);stroke:var(--anatomy-mid);stroke-width:.6px}
+.iso-line.mark{stroke:var(--out);stroke-width:2.2px}
+.iso-line.ndl{stroke-width:2.2px}.iso-line.trq{stroke:var(--trq)}.iso-line.ref,.iso-line.refl{stroke:var(--ref);stroke-width:1.6px}
+.water .iso-shade,.water .iso-top{fill:var(--out);fill-opacity:.32}.water .iso-top{fill-opacity:.5}
+.zone .iso-shade,.zone .iso-top{fill:var(--trq)}
+.bt{fill:color-mix(in srgb,var(--out) 30%,var(--anatomy-paper));stroke:var(--out);stroke-width:.8px}.bs{fill:var(--out);stroke:var(--out);stroke-width:.6px}
+.tag path{fill:none;stroke:var(--anatomy-hi);stroke-width:.8px;opacity:.55}.tag circle{fill:var(--anatomy-hi)}
+.tag text{fill:var(--anatomy-hi);font-family:inherit;font-weight:500;paint-order:stroke;stroke:var(--anatomy-paper);stroke-width:4px;stroke-linejoin:round}
+.tag .out{fill:var(--out)}.tag .trq{fill:var(--trq)}.tag tspan{font-weight:700;font-variant-numeric:tabular-nums}
+:root{--out:#1f4fd6;--trq:#b8440c;--ref:#77777c}
