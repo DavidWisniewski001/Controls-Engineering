@@ -1,0 +1,25 @@
+<section id="octave" aria-labelledby="octave-h"><div class="in">
+<h2 id="octave-h">What you can do with this book in GNU Octave</h2>
+<p>Nearly all of it. Octave is free, reads the same .m files, and every feature tested from Chapters 1 to 8 and 14 ran. The one real gap is GUIDE, the drag-and-drop window builder in Chapters 9 to 12. You write those windows as code instead, and that works in both programs.</p>
+<h3>Chapter by chapter</h3>
+<table class="stack"><thead><tr><th>Book</th><th>In Octave</th><th>What to do differently</th></tr></thead><tbody>
+<tr><th scope="row">1 to 2, variables, strings, vectors</th><td>Works</td><td>Octave has its own editor, variable list and debugger window. <code>rng('shuffle')</code> works. The older <code>RandStream</code> line does not.</td></tr>
+<tr><th scope="row">3, plotting</th><td>Works</td><td><code>plot</code>, <code>bar</code>, <code>hist</code>, <code>subplot</code> and <code>hold</code> as printed.</td></tr>
+<tr><th scope="row">4, matrices</th><td>Works</td><td>Backslash, <code>inv</code>, <code>det</code>, <code>eig</code>, <code>magic</code>.</td></tr>
+<tr><th scope="row">5, loops and tests</th><td>Works</td><td>Long loops run slowly. Use array operations where you can.</td></tr>
+<tr><th scope="row">6, animation</th><td>Works</td><td><code>drawnow</code> is there. Plot every tenth or twentieth step to keep it moving.</td></tr>
+<tr><th scope="row">7 to 8, functions, cells, structures</th><td>Works</td><td>In a script, define a function above the line that first calls it. MATLAB lets you put it at the end.</td></tr>
+<tr><th scope="row">9 to 11, GUIDE</th><td>Not as printed</td><td>No GUIDE. Build the window in code with <code>uicontrol</code>, as below.</td></tr>
+<tr><th scope="row">12, dialogs, files, mouse</th><td>Mostly works</td><td><code>waitbar</code>, <code>uimenu</code>, <code>textscan</code>, saving .mat files and mouse callbacks were accepted. The GUIDE menu editor is missing.</td></tr>
+<tr><th scope="row">13, more graphics</th><td>Mostly works</td><td><code>surf</code>, <code>quiver</code>, <code>plotyy</code> and <code>hgtransform</code> work. <code>makehgtform</code> is missing, so type the 4×4 matrix from Section 13.6 yourself.</td></tr>
+<tr><th scope="row">14, more mathematics</th><td>Works</td><td><code>gradient</code>, <code>trapz</code>, <code>quadl</code>, <code>fzero</code>, <code>fminsearch</code>, <code>ode45</code> and <code>eig</code> all gave correct answers.</td></tr>
+</tbody></table>
+<p class="small" style="margin-top:12px">Checked by running the features named here in Octave 8.4, not every listing in the book. The current release is <a href="https://octave.org/news/release/2026/06/01/octave-11.3.0-released.html">11.3.0, June 2026</a>, so a few of the gaps may have closed.</p>
+<h3>A window with a slider, without GUIDE</h3>
+<div class="pair" style="margin-top:0"><div class="code"><div class="chead"><p>springTool.m</p><button type="button" data-copy="gui">Copy code</button></div><pre tabindex="0"><code id="gui">__GUI__</code></pre></div>
+<div><p>This does the job of a Chapter 9 tool: a plot, a slider and a line of text. Moving the slider calls <code>refresh</code>, which runs Problem 5 again with the new time step. It was opened in Octave and the slider callback was run.</p>
+<p style="margin-top:14px">It is also the safer habit in MATLAB. <a href="https://blogs.mathworks.com/graphics-and-apps/?p=3281">MathWorks took GUIDE out in R2025a</a>, so on a current copy the steps in Chapters 9 to 11 can no longer be followed. Windows already built with GUIDE still run there. Do not count on opening their .fig files in Octave.</p></div></div>
+<div class="cols"><div><h3>Beyond the book</h3><p>Add-on packages cover much of what MATLAB sells as toolboxes. Install one with <code>pkg install -forge control</code>, then <code>pkg load control</code> in each session.</p><ul>
+<li><code>control</code>: transfer functions, Bode plots, stability margins</li><li><code>signal</code>: filters and spectra</li><li><code>optim</code> and <code>statistics</code>: curve fitting and tests</li><li><code>io</code>: read and write Excel files</li><li><code>symbolic</code>: algebra, by way of Python’s SymPy</li><li><code>image</code>: image processing</li></ul></div>
+<div><h3>Files that run in both</h3><ul><li>Comment with <code>%</code>, not <code>#</code>.</li><li>Close blocks with <code>end</code>, not <code>endif</code> or <code>endfor</code>.</li><li>Write <code>~=</code> and <code>x = x + 1</code>, not <code>!=</code> and <code>x += 1</code>.</li><li>Use <code>fprintf</code>, not <code>printf</code>, and single quotes for text.</li><li>Avoid MATLAB’s <code>table</code>, <code>string</code>, <code>datetime</code>, <code>histogram</code>, <code>yyaxis</code> and <code>animatedline</code>. Octave 8.4 has none of them.</li></ul></div></div>
+</div></section>
